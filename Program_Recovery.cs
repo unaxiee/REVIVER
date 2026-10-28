@@ -46,14 +46,14 @@ namespace Controllers
 
         public const int CycleTime = 8;
         public const int CsvLogIntervalExecutions = 10;
-        public const int PauseAtExecutionCount = 1000;
-        public const int MaxRecoveryExecutions = 1000;
+        public const int PauseAtExecutionCount = 3000;
+        public const int MaxRecoveryExecutions = 3000;
         public const bool EnableRecording = false;
         public const bool EnableManipulatedControllerLogging = false;
         public static readonly bool EnableRecoveryTimingLogging = false;
 
         static readonly string controllerRoot = @"D:\Code\factoryio-sdk-master\factoryio-sdk-master\samples\Controllers";
-        static readonly string sceneName = "AssemblerAnalog";
+        static readonly string sceneName = "ProductionLine";
         static readonly string manipulationRoot = Path.Combine(controllerRoot, "Manipulations");
         static readonly string recoveryScriptRoot = Path.Combine(controllerRoot, "Recovery", sceneName);
         static readonly string recoveryOriginalLogRoot = Path.Combine(controllerRoot, "Logs", "Recovery", "original");
@@ -69,11 +69,11 @@ namespace Controllers
         {
         
         };
-        // Filenames without .cs, for the scene selected above. Both scenes use this list.
+        // Filenames without .cs, for the scene selected above. All scenes use this list.
         // PickPlaceXYZ selections must also appear in clusters_csv_inventory.csv.
         static readonly string[] specificManipulationNames =
         {
-            "AssemblerAnalog_setZ_10_0f_to_neg_1f_L114"
+            "ProductionLine_lidsExitConveyor2_L59"
         };
         static readonly string[] specificManipulationNameFragments =
         {
@@ -110,6 +110,12 @@ namespace Controllers
                     SelectRuns = ReadInventoryManipulationRuns,
                     Prepare = PreparePickPlaceXYZRecovery,
                     EnhanceLog = EnhanceRecoveryLog
+                },
+                ["ProductionLine"] = new RecoveryScene
+                {
+                    SelectRuns = ReadSelectedManipulationRuns,
+                    Prepare = PrepareProductionLineRecovery,
+                    EnhanceLog = (original, enhanced) => { }
                 },
                 ["AssemblerAnalog"] = new RecoveryScene
                 {
@@ -230,6 +236,42 @@ namespace Controllers
                     throw new FileNotFoundException("Recovery manipulation not found.", path);
                 return new ManipulationRun { FilePath = path, Label = "", Split = "" };
             }).ToArray();
+        }
+
+        static RecoverySetup PrepareProductionLineRecovery(Controller controller, ManipulationRun run)
+        {
+            ProductionLineSnapshot snapshot = ProductionLineSnapshot.Read(controller);
+            Stopwatch identification = Stopwatch.StartNew();
+            ProductionLineRecoveryDecision decision = ProductionLineRecoveryStateDecider.Decide(snapshot);
+            identification.Stop();
+            Debug.WriteLine($"ProductionLine identification: {decision.Reason}");
+            if (!decision.StateIdentificationSatisfied && !decision.UseDefaultInitialization)
+                return new RecoverySetup
+                {
+                    Module = "no state match",
+                    StateIdentificationElapsed = identification.Elapsed
+                };
+
+            Stopwatch writing = Stopwatch.StartNew();
+            var script = ProductionLineRecoveryScriptWriter.Write(
+                Path.Combine(controllerRoot, "Scenes", "ProductionLine.cs"), recoveryScriptRoot,
+                Path.GetFileNameWithoutExtension(run.FilePath), snapshot, decision);
+            writing.Stop();
+            return new RecoverySetup
+            {
+                Module = decision.UseDefaultInitialization ? "DefaultInitialization"
+                    : decision.RestoreExitConveyors ? "RestoreExitConveyors"
+                    : decision.RestoreBaseFeeding && decision.RestoreLidFeeding ? "RestoreBaseAndLidFeeding"
+                    : decision.RestoreLidFeeding ? "RestoreLidFeeding" : "RestoreBaseFeeding",
+                StateIdentificationElapsed = identification.Elapsed,
+                ScriptWriteElapsed = writing.Elapsed,
+                CreateController = () =>
+                {
+                    string assemblyPath = CompileRecoveryScript(script.Path, script.ClassName);
+                    Type type = Assembly.LoadFrom(assemblyPath).GetType("Controllers." + script.ClassName, true);
+                    return (Controller)Activator.CreateInstance(type);
+                }
+            };
         }
 
         static RecoverySetup PrepareAssemblerAnalogRecovery(Controller controller, ManipulationRun run)
