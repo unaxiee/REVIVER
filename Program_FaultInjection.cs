@@ -40,8 +40,8 @@ namespace Controllers
         public const int CsvLogIntervalExecutions = 10;
 
         // Naming schema
-        static string sceneName = "ProductionLine";
-        public const int MaxExecutions = 5000;
+        static string sceneName = "AssemblerAnalog";
+        public const int MaxExecutions = 2000;
         static readonly bool EnableCsvLogging = true;
         static readonly bool EnableRecording = false;
         static readonly bool RunAllManipulations = true;
