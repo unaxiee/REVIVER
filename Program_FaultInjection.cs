@@ -41,10 +41,10 @@ namespace Controllers
 
         // Naming schema
         static string sceneName = "ProductionLine";
-        public const int MaxExecutions = 10000;
-        static readonly bool EnableCsvLogging = false;
-        static readonly bool EnableRecording = true;
-        static readonly bool RunAllManipulations = false;
+        public const int MaxExecutions = 5000;
+        static readonly bool EnableCsvLogging = true;
+        static readonly bool EnableRecording = false;
+        static readonly bool RunAllManipulations = true;
         // Exact manipulation filenames, with or without .cs.
         // When nonempty, this list takes priority over variable/value selections.
         static readonly string[] SelectedManipulationFiles =
@@ -137,9 +137,8 @@ namespace Controllers
                         Debug.WriteLine($"Recording screen to {videoPath}");
                     }
 
-                    Controller controller = (Controller)Activator.CreateInstance(controllerType);
-                    var loggedSignals = EnableCsvLogging ? DiscoverLoggedSignals(manipulationFile, controller) : null;
-                    System.Diagnostics.Debug.WriteLine(string.Format("Running controller: {0}", controller.GetType().Name));
+                    Controller controller = null;
+                    List<CsvSignal> loggedSignals = null;
 
                     stopwatch.Restart();
 
@@ -153,8 +152,16 @@ namespace Controllers
                     try
                     {
                         recording?.Start(videoPath);
-                        // Start recording before switching the scene to run mode.
-                        SwitchToRun(start);
+                        // Complete the preceding stop before resetting outputs and entering Run.
+                        Shutdown(start, running);
+                        ClearSceneOutputs(manipulationFile);
+                        SwitchToRun(start, running);
+                        // Initialize after the mode transition so constructor-only commands survive.
+                        controller = (Controller)Activator.CreateInstance(controllerType);
+                        MemoryMap.Instance.Update();
+                        loggedSignals = EnableCsvLogging ? DiscoverLoggedSignals(manipulationFile, controller) : null;
+                        Debug.WriteLine($"Running controller: {controller.GetType().Name}");
+                        Stopwatch noScans = Stopwatch.StartNew();
                         stopwatch.Restart();
                         runStopwatch.Restart();
                         if (EnableCsvLogging)
@@ -188,9 +195,13 @@ namespace Controllers
                                 }
 
                                 executionCount++;
+                                noScans.Restart();
 
                                 stopwatch.Restart();
                             }
+
+                            else if (noScans.ElapsedMilliseconds > 15000)
+                                throw new TimeoutException("Factory I/O has not reported running for 15 seconds.");
 
                             Thread.Sleep(CycleTime);
 
@@ -203,8 +214,15 @@ namespace Controllers
                     }
                     finally
                     {
-                        csvWriter?.Dispose();
-                        Shutdown(start);
+                        try
+                        {
+                            Shutdown(start, running);
+                        }
+                        finally
+                        {
+                            (controller as IDisposable)?.Dispose();
+                            csvWriter?.Dispose();
+                        }
                     }
 
                     System.Diagnostics.Debug.WriteLine($"Executed {executionCount} times");
@@ -379,21 +397,52 @@ namespace Controllers
                 .ToArray();
         }
 
-        static void SwitchToRun(MemoryBit start)
+        static void SwitchToRun(MemoryBit start, MemoryBit running)
         {
-            start.Value = false;
-            MemoryMap.Instance.Update();
-            Thread.Sleep(500);
-
             start.Value = true;
             MemoryMap.Instance.Update();
-            Thread.Sleep(500);
+            WaitForRunState(running, true);
         }
 
-        static void Shutdown(MemoryBit start)
+        static void Shutdown(MemoryBit start, MemoryBit running)
         {
             start.Value = false;
+            MemoryMap.Instance.Update();
+            WaitForRunState(running, false);
+            // Allow the scene's stop/reset transition to settle before another variant.
+            Thread.Sleep(500);
+            MemoryMap.Instance.Update();
+        }
 
+        static void WaitForRunState(MemoryBit running, bool expected)
+        {
+            Stopwatch wait = Stopwatch.StartNew();
+            do
+            {
+                MemoryMap.Instance.Update();
+                if (running.Value == expected)
+                    return;
+                Thread.Sleep(CycleTime);
+            } while (wait.ElapsedMilliseconds < 15000);
+            throw new TimeoutException($"Factory I/O did not enter {(expected ? "Run" : "Stop")} mode within 15 seconds.");
+        }
+
+        static void ClearSceneOutputs(string sourcePath)
+        {
+            // Reset only outputs declared by this scene; do not overwrite system control bits.
+            string source = File.ReadAllText(sourcePath);
+            var outputs = Regex.Matches(source,
+                @"Memory(?<type>Bit|Float|Int)\s+\w+\s*=\s*MemoryMap\.Instance\.Get(?:Bit|Float|Int)\(""(?<name>[^""]+)"",\s*MemoryType\.Output\);");
+            foreach (Match output in outputs)
+            {
+                string name = output.Groups["name"].Value;
+                switch (output.Groups["type"].Value)
+                {
+                    case "Bit": MemoryMap.Instance.GetBit(name, MemoryType.Output).Value = false; break;
+                    case "Float": MemoryMap.Instance.GetFloat(name, MemoryType.Output).Value = 0f; break;
+                    case "Int": MemoryMap.Instance.GetInt(name, MemoryType.Output).Value = 0; break;
+                }
+            }
             MemoryMap.Instance.Update();
         }
 

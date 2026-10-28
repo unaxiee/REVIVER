@@ -14,7 +14,7 @@ pyvenv.cfg
 Recovery/PickPlaceXYZ/.runtime_build
 Recovery/PickPlaceXYZ/recovery_timing_positive_averages.txt
 Recovery/AssemblerAnalog/.runtime_build
-Recovery/recovery_manifest.csv
+Recovery/ProductionLine/.runtime_build
 match.csv
 clusters_csv_inventory.csv
 Logs/__pycache__
@@ -26,4 +26,3 @@ Logs/__pycache__
 /Videos/single_frame_prompt
 /pace_job/
 /test_videos/
-Recovery/ProductionLine/.runtime_build/
