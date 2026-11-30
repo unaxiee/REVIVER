@@ -51,6 +51,7 @@ namespace Controllers
             ftBasesCenterBusy.CLK(false);
             basesCenterStart.Value = true;
             basesRawConveyor.Value = feedBaseMaterial && !basesCenterBusy.Value;
+
         }
 
         public override void Execute(int elapsedMilliseconds)

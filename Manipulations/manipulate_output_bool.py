@@ -40,20 +40,39 @@ for i in range(execute_start, len(lines)):
 
 # 3: Find boolean assignments inside Execute()
 bool_assign_pattern = re.compile(r"(\s*)(\w+)\.Value\s*=\s*(.+?);")
-bool_assign_lines = []  # (line_idx, indent, var_name, original_bool)
+bool_assign_lines = []  # (line_idx, indent, var_name, original_rhs, assignment_targets)
 for i in range(execute_start, execute_end + 1):
     match = bool_assign_pattern.match(lines[i])
     if match:
         indent, var, rhs = match.groups()
         if var in bool_outputs:
-            bool_assign_lines.append((i, indent, var, rhs.strip()))
+            targets = [var]
+            rhs = rhs.strip()
+            # A chained assignment writes several actuators. Generate one variant per
+            # target, preserving the other targets and evaluating the original RHS once.
+            while (chained := re.match(r"(\w+)\.Value\s*=\s*(?!=)(.+)", rhs)):
+                target, rhs = chained.groups()
+                if target not in bool_outputs:
+                    raise ValueError(f"Unsupported non-Boolean output in chain at line {i+1}: {target}")
+                targets.append(target)
+            for target in dict.fromkeys(targets):
+                bool_assign_lines.append((i, indent, target, rhs.strip(), targets))
 
 # 4: Generate negated variants
 output_dir.mkdir(exist_ok=True)
-for line_idx, indent, var, rhs in bool_assign_lines:
+for line_idx, indent, var, rhs, targets in bool_assign_lines:
     new_lines = lines.copy()
     neg_rhs = f"!({rhs})"
-    new_lines[line_idx] = f"{indent}{var}.Value = {neg_rhs};\n"
+    if len(targets) == 1:
+        new_lines[line_idx] = f"{indent}{var}.Value = {neg_rhs};\n"
+    else:
+        temporary = f"__manipulatedOutputRhsL{line_idx+1}"
+        statements = [f"{indent}{{", f"{indent}    bool {temporary} = {rhs};"]
+        for target in reversed(targets):
+            value = f"!{temporary}" if target == var else temporary
+            statements.append(f"{indent}    {target}.Value = {value};")
+        statements.append(f"{indent}}}")
+        new_lines[line_idx] = "\n".join(statements) + "\n"
 
     new_class_name = f"{scene}_{var}_L{line_idx+1}"
     for i, line in enumerate(new_lines):

@@ -1,0 +1,6540 @@
+{
+  "scene": "ProductionLine",
+  "source_sha256": "2cceaab4eb9d43233bfec756ebf6fd1f1b255c42d40a6866bdf848e99c4d4e11",
+  "seed": 42,
+  "requested_count": 100,
+  "sizes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "candidate_pool": 64,
+  "max_attempts": 100000,
+  "scope": "Selected actuator assignments inside Execute and constructor.",
+  "include_constructor": true,
+  "site_count": 11,
+  "excluded_actuators": "Names containing backward (case-insensitive).",
+  "excluded_sites": [],
+  "int_values": {},
+  "float_domain": "Explicit overrides, otherwise [0, 10] inclusive with step 0.1.",
+  "sites": [
+    {
+      "site": "lidsRawConveyor@L46",
+      "variable": "lidsRawConveyor",
+      "line": 46,
+      "original": "false",
+      "type": "Bit",
+      "tag": "Lids raw conveyor",
+      "values": [
+        "true"
+      ]
+    },
+    {
+      "site": "lidsCenterStart@L47",
+      "variable": "lidsCenterStart",
+      "line": 47,
+      "original": "true",
+      "type": "Bit",
+      "tag": "Lids center (start)",
+      "values": [
+        "false"
+      ]
+    },
+    {
+      "site": "basesRawConveyor@L49",
+      "variable": "basesRawConveyor",
+      "line": 49,
+      "original": "false",
+      "type": "Bit",
+      "tag": "Bases raw conveyor",
+      "values": [
+        "true"
+      ]
+    },
+    {
+      "site": "basesCenterStart@L50",
+      "variable": "basesCenterStart",
+      "line": 50,
+      "original": "true",
+      "type": "Bit",
+      "tag": "Bases center (start)",
+      "values": [
+        "false"
+      ]
+    },
+    {
+      "site": "lidsExitConveyor1@L58",
+      "variable": "lidsExitConveyor1",
+      "line": 58,
+      "original": "true",
+      "type": "Bit",
+      "tag": "Lids exit conveyor 1",
+      "values": [
+        "false"
+      ]
+    },
+    {
+      "site": "lidsExitConveyor2@L59",
+      "variable": "lidsExitConveyor2",
+      "line": 59,
+      "original": "true",
+      "type": "Bit",
+      "tag": "Lids exit conveyor 2",
+      "values": [
+        "false"
+      ]
+    },
+    {
+      "site": "basesExitConveyor1@L60",
+      "variable": "basesExitConveyor1",
+      "line": 60,
+      "original": "true",
+      "type": "Bit",
+      "tag": "Bases exit conveyor 1",
+      "values": [
+        "false"
+      ]
+    },
+    {
+      "site": "basesExitConveyor2@L61",
+      "variable": "basesExitConveyor2",
+      "line": 61,
+      "original": "true",
+      "type": "Bit",
+      "tag": "Bases exit conveyor 2",
+      "values": [
+        "false"
+      ]
+    },
+    {
+      "site": "exitConveyor@L62",
+      "variable": "exitConveyor",
+      "line": 62,
+      "original": "true",
+      "type": "Bit",
+      "tag": "Exit conveyor",
+      "values": [
+        "false"
+      ]
+    },
+    {
+      "site": "lidsRawConveyor@L82",
+      "variable": "lidsRawConveyor",
+      "line": 82,
+      "original": "feedLidMaterial && !lidsCenterBusy.Value",
+      "type": "Bit",
+      "tag": "Lids raw conveyor",
+      "values": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "site": "basesRawConveyor@L99",
+      "variable": "basesRawConveyor",
+      "line": 99,
+      "original": "feedBaseMaterial && !basesCenterBusy.Value",
+      "type": "Bit",
+      "tag": "Bases raw conveyor",
+      "values": [
+        "false",
+        "true"
+      ]
+    }
+  ],
+  "budget_basis": "site-combinations",
+  "allocation_weights": {
+    "2": 55,
+    "3": 165,
+    "4": 330,
+    "5": 462,
+    "6": 462,
+    "7": 330,
+    "8": 165,
+    "9": 55,
+    "10": 11,
+    "11": 1
+  },
+  "capacity_by_size": {
+    "2": 76,
+    "3": 264,
+    "4": 606,
+    "5": 966,
+    "6": 1092,
+    "7": 876,
+    "8": 489,
+    "9": 181,
+    "10": 40,
+    "11": 4
+  },
+  "remaining_capacity_by_size": {
+    "2": 76,
+    "3": 264,
+    "4": 606,
+    "5": 966,
+    "6": 1092,
+    "7": 876,
+    "8": 489,
+    "9": 181,
+    "10": 40,
+    "11": 4
+  },
+  "history_sources": [],
+  "history_configurations": [],
+  "quotas": {
+    "2": 3,
+    "3": 8,
+    "4": 16,
+    "5": 23,
+    "6": 23,
+    "7": 16,
+    "8": 8,
+    "9": 3,
+    "10": 0,
+    "11": 0
+  },
+  "coverage": {
+    "attempts": 924,
+    "history_count": 0,
+    "coverage_scope": "Historical unique configurations plus new configurations.",
+    "by_size": {
+      "2": 3,
+      "3": 8,
+      "4": 16,
+      "5": 23,
+      "6": 23,
+      "7": 16,
+      "8": 8,
+      "9": 3
+    },
+    "by_site": {
+      "lidsRawConveyor@L46": 50,
+      "lidsCenterStart@L47": 47,
+      "basesRawConveyor@L49": 52,
+      "basesCenterStart@L50": 51,
+      "lidsExitConveyor1@L58": 51,
+      "lidsExitConveyor2@L59": 50,
+      "basesExitConveyor1@L60": 53,
+      "basesExitConveyor2@L61": 45,
+      "exitConveyor@L62": 51,
+      "lidsRawConveyor@L82": 49,
+      "basesRawConveyor@L99": 51
+    },
+    "by_variable": {
+      "basesCenterStart": 51,
+      "basesExitConveyor1": 53,
+      "basesExitConveyor2": 45,
+      "basesRawConveyor": 103,
+      "exitConveyor": 51,
+      "lidsCenterStart": 47,
+      "lidsExitConveyor1": 51,
+      "lidsExitConveyor2": 50,
+      "lidsRawConveyor": 99
+    },
+    "by_site_value": {
+      "lidsRawConveyor@L46": {
+        "true": 50
+      },
+      "lidsCenterStart@L47": {
+        "false": 47
+      },
+      "basesRawConveyor@L49": {
+        "true": 52
+      },
+      "basesCenterStart@L50": {
+        "false": 51
+      },
+      "lidsExitConveyor1@L58": {
+        "false": 51
+      },
+      "lidsExitConveyor2@L59": {
+        "false": 50
+      },
+      "basesExitConveyor1@L60": {
+        "false": 53
+      },
+      "basesExitConveyor2@L61": {
+        "false": 45
+      },
+      "exitConveyor@L62": {
+        "false": 51
+      },
+      "lidsRawConveyor@L82": {
+        "false": 25,
+        "true": 24
+      },
+      "basesRawConveyor@L99": {
+        "false": 22,
+        "true": 29
+      }
+    },
+    "by_pair": {
+      "basesCenterStart@L50 + basesExitConveyor1@L60": 28,
+      "basesCenterStart@L50 + basesExitConveyor2@L61": 21,
+      "basesCenterStart@L50 + basesRawConveyor@L49": 24,
+      "basesCenterStart@L50 + basesRawConveyor@L99": 24,
+      "basesCenterStart@L50 + exitConveyor@L62": 24,
+      "basesCenterStart@L50 + lidsCenterStart@L47": 26,
+      "basesCenterStart@L50 + lidsExitConveyor1@L58": 26,
+      "basesCenterStart@L50 + lidsExitConveyor2@L59": 24,
+      "basesCenterStart@L50 + lidsRawConveyor@L46": 26,
+      "basesCenterStart@L50 + lidsRawConveyor@L82": 26,
+      "basesExitConveyor1@L60 + basesExitConveyor2@L61": 24,
+      "basesExitConveyor1@L60 + basesRawConveyor@L49": 27,
+      "basesExitConveyor1@L60 + basesRawConveyor@L99": 26,
+      "basesExitConveyor1@L60 + exitConveyor@L62": 27,
+      "basesExitConveyor1@L60 + lidsCenterStart@L47": 24,
+      "basesExitConveyor1@L60 + lidsExitConveyor1@L58": 25,
+      "basesExitConveyor1@L60 + lidsExitConveyor2@L59": 28,
+      "basesExitConveyor1@L60 + lidsRawConveyor@L46": 26,
+      "basesExitConveyor1@L60 + lidsRawConveyor@L82": 27,
+      "basesExitConveyor2@L61 + basesRawConveyor@L49": 26,
+      "basesExitConveyor2@L61 + basesRawConveyor@L99": 23,
+      "basesExitConveyor2@L61 + exitConveyor@L62": 24,
+      "basesExitConveyor2@L61 + lidsCenterStart@L47": 24,
+      "basesExitConveyor2@L61 + lidsExitConveyor1@L58": 23,
+      "basesExitConveyor2@L61 + lidsExitConveyor2@L59": 23,
+      "basesExitConveyor2@L61 + lidsRawConveyor@L46": 24,
+      "basesExitConveyor2@L61 + lidsRawConveyor@L82": 24,
+      "basesRawConveyor@L49 + basesRawConveyor@L99": 24,
+      "basesRawConveyor@L49 + exitConveyor@L62": 25,
+      "basesRawConveyor@L49 + lidsCenterStart@L47": 24,
+      "basesRawConveyor@L49 + lidsExitConveyor1@L58": 26,
+      "basesRawConveyor@L49 + lidsExitConveyor2@L59": 25,
+      "basesRawConveyor@L49 + lidsRawConveyor@L46": 25,
+      "basesRawConveyor@L49 + lidsRawConveyor@L82": 21,
+      "basesRawConveyor@L99 + exitConveyor@L62": 23,
+      "basesRawConveyor@L99 + lidsCenterStart@L47": 23,
+      "basesRawConveyor@L99 + lidsExitConveyor1@L58": 25,
+      "basesRawConveyor@L99 + lidsExitConveyor2@L59": 27,
+      "basesRawConveyor@L99 + lidsRawConveyor@L46": 25,
+      "basesRawConveyor@L99 + lidsRawConveyor@L82": 26,
+      "exitConveyor@L62 + lidsCenterStart@L47": 25,
+      "exitConveyor@L62 + lidsExitConveyor1@L58": 25,
+      "exitConveyor@L62 + lidsExitConveyor2@L59": 25,
+      "exitConveyor@L62 + lidsRawConveyor@L46": 26,
+      "exitConveyor@L62 + lidsRawConveyor@L82": 24,
+      "lidsCenterStart@L47 + lidsExitConveyor1@L58": 25,
+      "lidsCenterStart@L47 + lidsExitConveyor2@L59": 24,
+      "lidsCenterStart@L47 + lidsRawConveyor@L46": 24,
+      "lidsCenterStart@L47 + lidsRawConveyor@L82": 23,
+      "lidsExitConveyor1@L58 + lidsExitConveyor2@L59": 24,
+      "lidsExitConveyor1@L58 + lidsRawConveyor@L46": 27,
+      "lidsExitConveyor1@L58 + lidsRawConveyor@L82": 24,
+      "lidsExitConveyor2@L59 + lidsRawConveyor@L46": 26,
+      "lidsExitConveyor2@L59 + lidsRawConveyor@L82": 27,
+      "lidsRawConveyor@L46 + lidsRawConveyor@L82": 24
+    },
+    "pairs_covered": 55,
+    "pairs_possible": 55
+  },
+  "runs": [
+    {
+      "file": "ProductionLine_Compound_K2_5eff270d142b.cs",
+      "class": "ProductionLine_Compound_K2_5eff270d142b",
+      "size": 2,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K3_3796b909a911.cs",
+      "class": "ProductionLine_Compound_K3_3796b909a911",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_a30894cee5d5.cs",
+      "class": "ProductionLine_Compound_K4_a30894cee5d5",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_3a17f157d889.cs",
+      "class": "ProductionLine_Compound_K5_3a17f157d889",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_f0d21fd9fa41.cs",
+      "class": "ProductionLine_Compound_K6_f0d21fd9fa41",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_4c277cc9d789.cs",
+      "class": "ProductionLine_Compound_K7_4c277cc9d789",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K8_e8def95f1374.cs",
+      "class": "ProductionLine_Compound_K8_e8def95f1374",
+      "size": 8,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K9_9fff6eb7014f.cs",
+      "class": "ProductionLine_Compound_K9_9fff6eb7014f",
+      "size": 9,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K2_8e5634df1a8e.cs",
+      "class": "ProductionLine_Compound_K2_8e5634df1a8e",
+      "size": 2,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K3_b00d639dd6bc.cs",
+      "class": "ProductionLine_Compound_K3_b00d639dd6bc",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_b2ddbba00ee6.cs",
+      "class": "ProductionLine_Compound_K4_b2ddbba00ee6",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_7db24c5af96d.cs",
+      "class": "ProductionLine_Compound_K5_7db24c5af96d",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_15319c7907a6.cs",
+      "class": "ProductionLine_Compound_K6_15319c7907a6",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_d925820fb3d6.cs",
+      "class": "ProductionLine_Compound_K7_d925820fb3d6",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K8_947d88016658.cs",
+      "class": "ProductionLine_Compound_K8_947d88016658",
+      "size": 8,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K9_472ccefc9d17.cs",
+      "class": "ProductionLine_Compound_K9_472ccefc9d17",
+      "size": 9,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K2_4d95431a0866.cs",
+      "class": "ProductionLine_Compound_K2_4d95431a0866",
+      "size": 2,
+      "mutations": [
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K3_c09fb75cd4ce.cs",
+      "class": "ProductionLine_Compound_K3_c09fb75cd4ce",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_d83c5ba742db.cs",
+      "class": "ProductionLine_Compound_K4_d83c5ba742db",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_78dc9ad452e1.cs",
+      "class": "ProductionLine_Compound_K5_78dc9ad452e1",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_09c853475f57.cs",
+      "class": "ProductionLine_Compound_K6_09c853475f57",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_bd5780806199.cs",
+      "class": "ProductionLine_Compound_K7_bd5780806199",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K8_f1bb9eb4c5a8.cs",
+      "class": "ProductionLine_Compound_K8_f1bb9eb4c5a8",
+      "size": 8,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K9_38935b63e3ef.cs",
+      "class": "ProductionLine_Compound_K9_38935b63e3ef",
+      "size": 9,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K3_4b29d7e6b996.cs",
+      "class": "ProductionLine_Compound_K3_4b29d7e6b996",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_814e416072bf.cs",
+      "class": "ProductionLine_Compound_K4_814e416072bf",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_713ac48b7d08.cs",
+      "class": "ProductionLine_Compound_K5_713ac48b7d08",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_f20f97dbfeb5.cs",
+      "class": "ProductionLine_Compound_K6_f20f97dbfeb5",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_6097635f2b77.cs",
+      "class": "ProductionLine_Compound_K7_6097635f2b77",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K8_7c97daa8e0b7.cs",
+      "class": "ProductionLine_Compound_K8_7c97daa8e0b7",
+      "size": 8,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K3_7f3ccfbcdb8e.cs",
+      "class": "ProductionLine_Compound_K3_7f3ccfbcdb8e",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_03a8832ebc6d.cs",
+      "class": "ProductionLine_Compound_K4_03a8832ebc6d",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_df52e731c4c0.cs",
+      "class": "ProductionLine_Compound_K5_df52e731c4c0",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_e7a34bf09f81.cs",
+      "class": "ProductionLine_Compound_K6_e7a34bf09f81",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_131b6d249ec5.cs",
+      "class": "ProductionLine_Compound_K7_131b6d249ec5",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K8_650ee722740e.cs",
+      "class": "ProductionLine_Compound_K8_650ee722740e",
+      "size": 8,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K3_7434e58b6322.cs",
+      "class": "ProductionLine_Compound_K3_7434e58b6322",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_b7db3a9952fb.cs",
+      "class": "ProductionLine_Compound_K4_b7db3a9952fb",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_cf5804ddbe8e.cs",
+      "class": "ProductionLine_Compound_K5_cf5804ddbe8e",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_7cdc0cd3787a.cs",
+      "class": "ProductionLine_Compound_K6_7cdc0cd3787a",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_3c1b2bdb89b0.cs",
+      "class": "ProductionLine_Compound_K7_3c1b2bdb89b0",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K8_f41c8a5d5d8d.cs",
+      "class": "ProductionLine_Compound_K8_f41c8a5d5d8d",
+      "size": 8,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K3_3e652a562ac7.cs",
+      "class": "ProductionLine_Compound_K3_3e652a562ac7",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_64644db6a377.cs",
+      "class": "ProductionLine_Compound_K4_64644db6a377",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_80e480f59ab4.cs",
+      "class": "ProductionLine_Compound_K5_80e480f59ab4",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_5ab5251360f0.cs",
+      "class": "ProductionLine_Compound_K6_5ab5251360f0",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_a2d6cbd33720.cs",
+      "class": "ProductionLine_Compound_K7_a2d6cbd33720",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K8_fa50fd7d8514.cs",
+      "class": "ProductionLine_Compound_K8_fa50fd7d8514",
+      "size": 8,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K3_633ae00bf5da.cs",
+      "class": "ProductionLine_Compound_K3_633ae00bf5da",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_1affaf22b8e8.cs",
+      "class": "ProductionLine_Compound_K4_1affaf22b8e8",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_61b14dd0c309.cs",
+      "class": "ProductionLine_Compound_K5_61b14dd0c309",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_3a00fd4ab37f.cs",
+      "class": "ProductionLine_Compound_K6_3a00fd4ab37f",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_5b343faf38a8.cs",
+      "class": "ProductionLine_Compound_K7_5b343faf38a8",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K8_51294cdbe0dd.cs",
+      "class": "ProductionLine_Compound_K8_51294cdbe0dd",
+      "size": 8,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_14371556ca47.cs",
+      "class": "ProductionLine_Compound_K4_14371556ca47",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_63e4eb74d9e4.cs",
+      "class": "ProductionLine_Compound_K5_63e4eb74d9e4",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_651d35be1685.cs",
+      "class": "ProductionLine_Compound_K6_651d35be1685",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_94a792c78e77.cs",
+      "class": "ProductionLine_Compound_K7_94a792c78e77",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_b6374914f2c9.cs",
+      "class": "ProductionLine_Compound_K4_b6374914f2c9",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_c4e5ed1309e7.cs",
+      "class": "ProductionLine_Compound_K5_c4e5ed1309e7",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_d07aa991ad2a.cs",
+      "class": "ProductionLine_Compound_K6_d07aa991ad2a",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_083af8e6c967.cs",
+      "class": "ProductionLine_Compound_K7_083af8e6c967",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_3a471807c5bb.cs",
+      "class": "ProductionLine_Compound_K4_3a471807c5bb",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_41cdc09a2bd5.cs",
+      "class": "ProductionLine_Compound_K5_41cdc09a2bd5",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_9bef9faf13a2.cs",
+      "class": "ProductionLine_Compound_K6_9bef9faf13a2",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_e4a89e1600ea.cs",
+      "class": "ProductionLine_Compound_K7_e4a89e1600ea",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_8061fc7742cc.cs",
+      "class": "ProductionLine_Compound_K4_8061fc7742cc",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_400b2de7eeee.cs",
+      "class": "ProductionLine_Compound_K5_400b2de7eeee",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_089f05e1d725.cs",
+      "class": "ProductionLine_Compound_K6_089f05e1d725",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_d30579633172.cs",
+      "class": "ProductionLine_Compound_K7_d30579633172",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_cd3c4ceb95c9.cs",
+      "class": "ProductionLine_Compound_K4_cd3c4ceb95c9",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_0b6b1be8f6c6.cs",
+      "class": "ProductionLine_Compound_K5_0b6b1be8f6c6",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_bc00e6ee529f.cs",
+      "class": "ProductionLine_Compound_K6_bc00e6ee529f",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_40703d13beea.cs",
+      "class": "ProductionLine_Compound_K7_40703d13beea",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_e18988a2b189.cs",
+      "class": "ProductionLine_Compound_K4_e18988a2b189",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_54959e817a86.cs",
+      "class": "ProductionLine_Compound_K5_54959e817a86",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_91581cd7bd1d.cs",
+      "class": "ProductionLine_Compound_K6_91581cd7bd1d",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_4f3fa6760e42.cs",
+      "class": "ProductionLine_Compound_K7_4f3fa6760e42",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_2a6e2407b316.cs",
+      "class": "ProductionLine_Compound_K4_2a6e2407b316",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_4425a6377b78.cs",
+      "class": "ProductionLine_Compound_K5_4425a6377b78",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_a91aa8a9ae84.cs",
+      "class": "ProductionLine_Compound_K6_a91aa8a9ae84",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_01e425d9f7b6.cs",
+      "class": "ProductionLine_Compound_K7_01e425d9f7b6",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K4_6b7d5858bdbc.cs",
+      "class": "ProductionLine_Compound_K4_6b7d5858bdbc",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_1d2f06482a81.cs",
+      "class": "ProductionLine_Compound_K5_1d2f06482a81",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_0ac4824374b4.cs",
+      "class": "ProductionLine_Compound_K6_0ac4824374b4",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K7_08a8ebdfd9a4.cs",
+      "class": "ProductionLine_Compound_K7_08a8ebdfd9a4",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_5eb344cb769a.cs",
+      "class": "ProductionLine_Compound_K5_5eb344cb769a",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_f1d67f431865.cs",
+      "class": "ProductionLine_Compound_K6_f1d67f431865",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_a52a58868594.cs",
+      "class": "ProductionLine_Compound_K5_a52a58868594",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_736118cb40ac.cs",
+      "class": "ProductionLine_Compound_K6_736118cb40ac",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_9767368e9d36.cs",
+      "class": "ProductionLine_Compound_K5_9767368e9d36",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_3c6cd0670868.cs",
+      "class": "ProductionLine_Compound_K6_3c6cd0670868",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_fe49fb8cac0c.cs",
+      "class": "ProductionLine_Compound_K5_fe49fb8cac0c",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor2@L61",
+          "variable": "basesExitConveyor2",
+          "line": 61,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_a273b176f539.cs",
+      "class": "ProductionLine_Compound_K6_a273b176f539",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_28d6effcb437.cs",
+      "class": "ProductionLine_Compound_K5_28d6effcb437",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_580cbcb28fea.cs",
+      "class": "ProductionLine_Compound_K6_580cbcb28fea",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_0ae29ff4bb9e.cs",
+      "class": "ProductionLine_Compound_K5_0ae29ff4bb9e",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_fffb6445e328.cs",
+      "class": "ProductionLine_Compound_K6_fffb6445e328",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsExitConveyor1@L58",
+          "variable": "lidsExitConveyor1",
+          "line": 58,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsRawConveyor@L82",
+          "variable": "lidsRawConveyor",
+          "line": 82,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "feedLidMaterial && !lidsCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K5_7af940a02b1a.cs",
+      "class": "ProductionLine_Compound_K5_7af940a02b1a",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "basesRawConveyor@L49",
+          "variable": "basesRawConveyor",
+          "line": 49,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "exitConveyor@L62",
+          "variable": "exitConveyor",
+          "line": 62,
+          "type": "Bit",
+          "tag": "Exit conveyor",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "ProductionLine_Compound_K6_bb9c9785a26f.cs",
+      "class": "ProductionLine_Compound_K6_bb9c9785a26f",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lidsRawConveyor@L46",
+          "variable": "lidsRawConveyor",
+          "line": 46,
+          "type": "Bit",
+          "tag": "Lids raw conveyor",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lidsCenterStart@L47",
+          "variable": "lidsCenterStart",
+          "line": 47,
+          "type": "Bit",
+          "tag": "Lids center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesCenterStart@L50",
+          "variable": "basesCenterStart",
+          "line": 50,
+          "type": "Bit",
+          "tag": "Bases center (start)",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lidsExitConveyor2@L59",
+          "variable": "lidsExitConveyor2",
+          "line": 59,
+          "type": "Bit",
+          "tag": "Lids exit conveyor 2",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesExitConveyor1@L60",
+          "variable": "basesExitConveyor1",
+          "line": 60,
+          "type": "Bit",
+          "tag": "Bases exit conveyor 1",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "basesRawConveyor@L99",
+          "variable": "basesRawConveyor",
+          "line": 99,
+          "type": "Bit",
+          "tag": "Bases raw conveyor",
+          "original": "feedBaseMaterial && !basesCenterBusy.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    }
+  ]
+}

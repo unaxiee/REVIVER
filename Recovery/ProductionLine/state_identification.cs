@@ -12,6 +12,8 @@ namespace Controllers
     {
         public bool BasesRawConveyor { get; set; }
         public bool LidsRawConveyor { get; set; }
+        public bool BasesCenterStart { get; set; }
+        public bool LidsCenterStart { get; set; }
         public bool BasesExitConveyor1 { get; set; }
         public bool BasesExitConveyor2 { get; set; }
         public bool ExitConveyor { get; set; }
@@ -44,6 +46,8 @@ namespace Controllers
             {
                 BasesRawConveyor = Bit("Bases raw conveyor", MemoryType.Output),
                 LidsRawConveyor = Bit("Lids raw conveyor", MemoryType.Output),
+                BasesCenterStart = Bit("Bases center (start)", MemoryType.Output),
+                LidsCenterStart = Bit("Lids center (start)", MemoryType.Output),
                 BasesExitConveyor1 = Bit("Bases exit conveyor 1", MemoryType.Output),
                 BasesExitConveyor2 = Bit("Bases exit conveyor 2", MemoryType.Output),
                 ExitConveyor = Bit("Exit conveyor", MemoryType.Output),
@@ -81,12 +85,12 @@ namespace Controllers
         public static ProductionLineRecoveryDecision Decide(ProductionLineSnapshot snapshot)
         {
             if (snapshot == null) throw new ArgumentNullException(nameof(snapshot));
-            string values = $"[ProductionLine snapshot] BasesRawConveyor={snapshot.BasesRawConveyor}, BasesAtEntry={snapshot.BasesAtEntry}, BasesCenterBusy={snapshot.BasesCenterBusy}, FeedBaseMaterial={snapshot.FeedBaseMaterial}, BasesCounter={snapshot.BasesCounter}, LidsRawConveyor={snapshot.LidsRawConveyor}, LidsAtEntry={snapshot.LidsAtEntry}, LidsCenterBusy={snapshot.LidsCenterBusy}, FeedLidMaterial={snapshot.FeedLidMaterial}";
-            Debug.WriteLine(values);
-            Console.WriteLine(values);
             // Evaluate each line independently; both matches may apply.
-            bool restoreBase = !snapshot.BasesRawConveyor && !snapshot.BasesCenterBusy;
-            bool restoreLid = !snapshot.LidsRawConveyor && !snapshot.LidsCenterBusy;
+            // An idle line can be blocked by stopped feeding or a disabled processing center.
+            bool restoreBase = !snapshot.BasesCenterBusy
+                && (!snapshot.BasesRawConveyor || !snapshot.BasesCenterStart);
+            bool restoreLid = !snapshot.LidsCenterBusy
+                && (!snapshot.LidsRawConveyor || !snapshot.LidsCenterStart);
             bool restoreBasesExitConveyor1 = !snapshot.BasesExitConveyor1;
             bool restoreBasesExitConveyor2 = !snapshot.BasesExitConveyor2;
             bool restoreExitConveyor = !snapshot.ExitConveyor;
