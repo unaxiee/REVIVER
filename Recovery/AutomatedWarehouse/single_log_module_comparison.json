@@ -1,0 +1,302 @@
+[
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_entryConveyor_L132",
+    "recorded": "RestoreFeeding",
+    "recomputed": "RestoreFeeding",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreFeeding"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_forksLeft_L78",
+    "recorded": "RestoreLoading",
+    "recomputed": "RestoreLoading",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreLoading"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_forksLeft_L92",
+    "recorded": "RestoreRetracting",
+    "recomputed": "RestoreRetracting",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreRetracting"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_forksRight_L112",
+    "recorded": "RestoreUnloading",
+    "recomputed": "RestoreUnloading",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreUnloading"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_forksRight_L126",
+    "recorded": "RestoreReturning",
+    "recomputed": "RestoreReturning",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreReturning"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_lift_L119",
+    "recorded": "RestoreLowering",
+    "recomputed": "RestoreLowering",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreLowering"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_lift_L85",
+    "recorded": "RestoreLifting",
+    "recomputed": "RestoreLifting",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreLifting"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_loadConveyor_L132",
+    "recorded": "RestoreLoadFeeding",
+    "recomputed": "RestoreLoadFeeding",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreLoadFeeding"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_targetPosition_delivery_0",
+    "recorded": "RestoreMoving",
+    "recomputed": "RestoreMoving",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreMoving"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_targetPosition_delivery_54",
+    "recorded": "RestoreStorage",
+    "recomputed": "RestoreStorage",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreStorage"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_targetPosition_delivery_55",
+    "recorded": "RestoreMoving",
+    "recomputed": "RestoreMoving",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreMoving"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_targetPosition_delivery_56",
+    "recorded": "RestoreMoving",
+    "recomputed": "RestoreMoving",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreMoving"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_targetPosition_delivery_neg_1",
+    "recorded": "RestoreMoving",
+    "recomputed": "RestoreMoving",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreMoving"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_atLoad_false_L132",
+    "recorded": "RestoreFeeding",
+    "recomputed": "RestoreFeeding",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreFeeding"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_atLoad_neg_L132",
+    "recorded": "RestoreFeeding",
+    "recomputed": "RestoreFeeding",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreFeeding"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_atLoad_true_L73",
+    "recorded": "RestoreLoading",
+    "recomputed": "RestoreLoading",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreLoading"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_ftMovXZ_false_L107",
+    "recorded": "RestoreUnloading",
+    "recomputed": "RestoreUnloading",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreUnloading"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_ftMovZ_false_L121",
+    "recorded": "RestoreReturning",
+    "recomputed": "RestoreReturning",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreReturning"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_ftMovZ_false_L87",
+    "recorded": "RestoreRetracting",
+    "recomputed": "RestoreRetracting",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreRetracting"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_rtAtLeft_false_L80",
+    "recorded": "RestoreLifting",
+    "recomputed": "RestoreLifting",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreLifting"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_rtAtRight_false_L114",
+    "recorded": "RestoreLowering",
+    "recomputed": "RestoreLowering",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreLowering"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_rtAtMiddle_false_L128",
+    "recorded": "RestoreReturnToLoading",
+    "recomputed": "RestoreReturnToLoading",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreReturnToLoading"
+    ]
+  },
+  {
+    "round": "single",
+    "name": "AutomatedWarehouse_rtAtMiddle_false_L94",
+    "recorded": "RestoreMoving",
+    "recomputed": "RestoreMoving",
+    "same": true,
+    "snapshotDifferences": [],
+    "historyDifferences": [],
+    "rightRetrieval": false,
+    "matchedPredicates": [
+      "RestoreLoading",
+      "RestoreMoving"
+    ]
+  }
+]

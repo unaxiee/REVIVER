@@ -1,4 +1,4 @@
-﻿//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
 // FACTORY I/O (SDK)
 //
 // Copyright (C) Real Games. All rights reserved.
@@ -10,8 +10,10 @@ namespace Controllers
 {
     public class AutomatedWarehouse : Controller
     {
-        MemoryBit entryConveyor = MemoryMap.Instance.GetBit("Entry Conveyor", MemoryType.Output);
-        MemoryBit loadConveyor = MemoryMap.Instance.GetBit("Load Conveyor", MemoryType.Output);
+        MemoryBit entryConveyorForward = MemoryMap.Instance.GetBit("Roller Conveyor (2m) 1 (+)", MemoryType.Output);
+        MemoryBit entryConveyorBackward = MemoryMap.Instance.GetBit("Roller Conveyor (2m) 1 (-)", MemoryType.Output);
+        MemoryBit LoadConveyorForward = MemoryMap.Instance.GetBit("Loading Conveyor 2 (+)", MemoryType.Output);
+        MemoryBit lodaConveyorBackward = MemoryMap.Instance.GetBit("Loading Conveyor 2 (-)", MemoryType.Output);
         MemoryInt targetPosition = MemoryMap.Instance.GetInt("Target Position", MemoryType.Output);
         MemoryBit forksLeft = MemoryMap.Instance.GetBit("Forks Left", MemoryType.Output);
         MemoryBit lift = MemoryMap.Instance.GetBit("Lift", MemoryType.Output);
@@ -37,13 +39,15 @@ namespace Controllers
 
         public AutomatedWarehouse()
         {
+            entryConveyorBackward.Value = false;
+            lodaConveyorBackward.Value = false;
             state = State.State1;
 
-            entryConveyor.Value = false;
-            loadConveyor.Value = false;
+            entryConveyorForward.Value = false;
+            LoadConveyorForward.Value = false;
 
-            entryConveyor.Value = false;
-            loadConveyor.Value = false;
+            entryConveyorForward.Value = false;
+            LoadConveyorForward.Value = false;
             targetPosition.Value = 55;
             forksLeft.Value = false;
             lift.Value = false;
@@ -129,7 +133,7 @@ namespace Controllers
                     state = State.State0;
             }
 
-            entryConveyor.Value = loadConveyor.Value = atLoad.Value;
+            entryConveyorForward.Value = LoadConveyorForward.Value = atLoad.Value;
         }
     }
 }

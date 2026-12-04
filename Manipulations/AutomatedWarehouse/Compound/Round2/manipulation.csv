@@ -1,0 +1,51 @@
+manipulation,physical consequence
+AutomatedWarehouse_Compound_K2_2185947f4238.cs,box falls on the conveyor
+AutomatedWarehouse_Compound_K2_74a158ec11b0.cs,box falls on the conveyor
+AutomatedWarehouse_Compound_K2_759813f17d3a.cs,box deviates in front of fork
+AutomatedWarehouse_Compound_K2_fffbd068a3eb.cs,box misplaced on the lifting fork
+AutomatedWarehouse_Compound_K3_04a66fdf59b4.cs,pause after fork lifts and retrieves box
+AutomatedWarehouse_Compound_K3_537396a3ace9.cs,"pause after box arrives in front of fork, fork does not move"
+AutomatedWarehouse_Compound_K3_640abb15f544.cs,pause after fork lifts the box at loading area
+AutomatedWarehouse_Compound_K3_6fc2509129cf.cs,"pause after box arrives in front of fork, fork does not move"
+AutomatedWarehouse_Compound_K3_a71d4fccdf8d.cs,pause after fork lifts the box at loading area
+AutomatedWarehouse_Compound_K3_d8e6fc5f8a08.cs,pause after fork lifts the box at loading area
+AutomatedWarehouse_Compound_K3_dd06cc951c8c.cs,"pause after box arrives in front of fork, fork does not move"
+AutomatedWarehouse_Compound_K3_fd251bded3dd.cs,"pause after box arrives in front of fork, fork does not move"
+AutomatedWarehouse_Compound_K4_492d78237b27.cs,box falls on the conveyor
+AutomatedWarehouse_Compound_K4_71a4b75baf40.cs,"pause after box arrives in front of fork, fork does not move"
+AutomatedWarehouse_Compound_K4_71d19d547e38.cs,pause at the beginning
+AutomatedWarehouse_Compound_K4_83eb55e7b78e.cs,box deviated in front of fork
+AutomatedWarehouse_Compound_K4_872b6cc0c296.cs,pause at the beginning
+AutomatedWarehouse_Compound_K4_a082f6fe5ead.cs,"pause after box arrives in front of fork, fork does not move"
+AutomatedWarehouse_Compound_K4_c8ce2db3c11f.cs,"box falls into loading area, fork moves"
+AutomatedWarehouse_Compound_K4_d847438bb1a7.cs,box deviated in front of fork
+AutomatedWarehouse_Compound_K4_d9e712ab1d6d.cs,pause at the beginning
+AutomatedWarehouse_Compound_K4_f25440dbfb55.cs,pause after fork lifts the box at loading area
+AutomatedWarehouse_Compound_K4_f4fc4fc24699.cs,box misplaced on the lifting fork
+AutomatedWarehouse_Compound_K4_f5f390f8d9ab.cs,pause at the beginning
+AutomatedWarehouse_Compound_K4_f9fb3178d366.cs,pause at the beginning
+AutomatedWarehouse_Compound_K5_0a96f0e71632.cs,"box falls into loading area, fork does not move"
+AutomatedWarehouse_Compound_K5_1b7ff14ff3ad.cs,"box falls into loading area, fork does not move"
+AutomatedWarehouse_Compound_K5_2710994b7c94.cs,pause at the beginning
+AutomatedWarehouse_Compound_K5_363f6199de43.cs,pause at the beginning
+AutomatedWarehouse_Compound_K5_5a96561e2797.cs,pause after fork lifts the box at loading area
+AutomatedWarehouse_Compound_K5_9fada688e79a.cs,"box falls into loading area, fork moves"
+AutomatedWarehouse_Compound_K5_ab41e469c899.cs,pause at the beginning
+AutomatedWarehouse_Compound_K5_aeb41fdab654.cs,"pause after box arrives in front of fork, fork moves"
+AutomatedWarehouse_Compound_K5_be5364b39228.cs,pause at the beginning
+AutomatedWarehouse_Compound_K5_c06392e63e57.cs,"pause after box arrives in front of fork, fork moves"
+AutomatedWarehouse_Compound_K5_d50b698510d2.cs,pause at the beginning
+AutomatedWarehouse_Compound_K5_e22115d41176.cs,pause at the beginning
+AutomatedWarehouse_Compound_K6_15352e98d126.cs,"pause after box arrives in front of fork, fork does not move"
+AutomatedWarehouse_Compound_K6_1fec2a28e144.cs,"pause after box arrives in front of fork, fork does not move"
+AutomatedWarehouse_Compound_K6_2a21cf90fbf4.cs,pause at the beginning
+AutomatedWarehouse_Compound_K6_3f51383ef7ae.cs,pause at the beginning
+AutomatedWarehouse_Compound_K6_8f1c9c08830e.cs,"pause after box arrives in front of fork, fork moves"
+AutomatedWarehouse_Compound_K6_99883295d6ca.cs,pause at the beginning
+AutomatedWarehouse_Compound_K6_de09e8145985.cs,box deviated in front of fork
+AutomatedWarehouse_Compound_K6_df6b5d4a8d85.cs,pause at the beginning
+AutomatedWarehouse_Compound_K7_16f10d4f8acd.cs,box deviated in front of fork
+AutomatedWarehouse_Compound_K7_17b3bc55bf94.cs,"pause after box arrives in front of fork, fork does not move"
+AutomatedWarehouse_Compound_K7_1f634e2c0fc1.cs,box deviates in front of fork
+AutomatedWarehouse_Compound_K7_39961e9517fb.cs,box deviated in front of fork
+AutomatedWarehouse_Compound_K8_af847687f355.cs,"pause after box arrives in front of fork, fork does not move"

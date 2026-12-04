@@ -1,0 +1,62 @@
+{
+  "scene": "AutomatedWarehouse",
+  "scope": "Per-run scope is recorded individually; delivery variants change only State5, preserving currentPos increment.",
+  "runs": [
+    {
+      "file": "AutomatedWarehouse_targetPosition_fixed_2.cs",
+      "replacement": 2,
+      "lines": [
+        64,
+        99
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_targetPosition_delivery_2.cs",
+      "replacement": 2,
+      "lines": [
+        99
+      ],
+      "scope": "Delivery only; constructor and State0 retain 55."
+    },
+    {
+      "file": "AutomatedWarehouse_targetPosition_delivery_neg_1.cs",
+      "replacement": -1,
+      "lines": [
+        99
+      ],
+      "scope": "Delivery only; constructor and State0 retain 55."
+    },
+    {
+      "file": "AutomatedWarehouse_targetPosition_delivery_0.cs",
+      "replacement": 0,
+      "lines": [
+        99
+      ],
+      "scope": "Delivery only; constructor and State0 retain 55."
+    },
+    {
+      "file": "AutomatedWarehouse_targetPosition_delivery_54.cs",
+      "replacement": 54,
+      "lines": [
+        99
+      ],
+      "scope": "Delivery only; constructor and State0 retain 55."
+    },
+    {
+      "file": "AutomatedWarehouse_targetPosition_delivery_55.cs",
+      "replacement": 55,
+      "lines": [
+        99
+      ],
+      "scope": "Delivery only; constructor and State0 retain 55."
+    },
+    {
+      "file": "AutomatedWarehouse_targetPosition_delivery_56.cs",
+      "replacement": 56,
+      "lines": [
+        99
+      ],
+      "scope": "Delivery only; constructor and State0 retain 55."
+    }
+  ]
+}

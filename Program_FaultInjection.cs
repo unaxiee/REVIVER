@@ -1,572 +1,487 @@
-﻿//-----------------------------------------------------------------------------
-// FACTORY I/O (SDK)
-//
-// Copyright (C) Real Games. All rights reserved.
-//-----------------------------------------------------------------------------
-
 using System;
-using System.Threading;
+using System.Collections.Generic;
 using System.Diagnostics;
-
-using EngineIO;
+using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Text.RegularExpressions;
 using System.Reflection;
+using System.Text.RegularExpressions;
+using System.Threading;
+using EngineIO;
+using Microsoft.VisualBasic.FileIO;
 using ScreenRecorderLib;
 
 namespace Controllers
 {
     class Program_FaultInjection
     {
-        private sealed class CsvSignal
+        static readonly FaultOptions Options = new FaultOptions
         {
-            public string Name { get; }
-            public Func<string> ReadValue { get; }
-
-            public CsvSignal(string name, Func<string> readValue)
+            Root = @"D:\Code\factoryio-sdk-master\factoryio-sdk-master\samples\Controllers",
+            Scene = "AutomatedWarehouse", // ProductionLine, SortingStation, AutomatedWarehouse
+            // Available groups: single, compound, compound/round1, compound/round2.
+            // RunAll executes these groups in the listed order.
+            Groups = new[] { "single" },
+            RunAll = false,
+            // Exact filenames take priority over Variables/Filter.
+            Names = new[]
             {
-                Name = name;
-                ReadValue = readValue;
+                "AutomatedWarehouse_forksRight_L126",
+                "AutomatedWarehouse_lift_L119"
+            },
+            Variables = System.Array.Empty<string>(),
+            CompoundSizes = System.Array.Empty<int>(), // Empty includes every k.
+            Filter = null, // Example: new ManipulationFilter { Variable = "state", Nominal = State.State0, SourceLine = 66 }
+            ManipulationScans = 1500,
+            CycleTime = 8,
+            CsvInterval = 1,
+            Logging = true,
+            Recording = false,
+            OverwriteCsvLogs = false, // False adds a batch timestamp to preserve earlier CSVs.
+            OverwriteRecordings = true
+        };
+
+        static void Main(string[] args) => Runner.FaultInjection(Options);
+
+        public class RunOptions
+        {
+            public string Root { get; set; }
+            public string Scene { get; set; }
+            public int CycleTime { get; set; } = 8;
+            public int CsvInterval { get; set; } = 1;
+            public bool Logging { get; set; } = true;
+            public bool Recording { get; set; }
+            public bool Timing { get; set; } = true;
+        }
+
+        public class SelectionOptions : RunOptions
+        {
+            public string[] Groups { get; set; } = new[] { "single", "compound", "compound/round1", "compound/round2" };
+            public string[] Names { get; set; } = Array.Empty<string>();
+            public bool RunAll { get; set; }
+            public string[] Variables { get; set; } = Array.Empty<string>();
+            public int[] CompoundSizes { get; set; } = Array.Empty<int>();
+            public ManipulationFilter Filter { get; set; }
+            public int ManipulationScans { get; set; } = 1500;
+            }
+
+        public sealed class ManipulationFilter
+        {
+            public string Variable { get; set; }
+            public object Nominal { get; set; }
+            public object Manipulated { get; set; }
+            public int? SourceLine { get; set; }
+        }
+
+        public sealed class FaultOptions : SelectionOptions
+        {
+            public bool OverwriteCsvLogs { get; set; }
+            public bool OverwriteRecordings { get; set; } = true;
+            public FaultOptions() { Timing = false; }
+        }
+
+        public static class ControllerScenes
+        {
+            public static string Validate(string scene)
+            {
+                string canonical = new[] { "ProductionLine", "SortingStation", "AutomatedWarehouse" }
+                    .FirstOrDefault(name => string.Equals(name, scene, StringComparison.OrdinalIgnoreCase));
+                return canonical ?? throw new ArgumentException("Unsupported scene: " + scene);
+            }
+            public static Type NominalType(string scene) => ManipulationFiles.ControllerType(Validate(scene));
+            public static void ValidateOptions(RunOptions options)
+            {
+                options.Scene = Validate(options.Scene);
+                if (string.IsNullOrWhiteSpace(options.Root) || options.CycleTime <= 0 || options.CsvInterval <= 0)
+                    throw new ArgumentException("Configure a root folder and positive cycle/CSV intervals.");
             }
         }
 
-        /// <summary>
-        /// Cycle time in milliseconds.
-        /// </summary>
-        public const int CycleTime = 8;
-        public const int CsvLogIntervalExecutions = 10;
-
-        // Naming schema
-        static string sceneName = "AssemblerAnalog";
-        public const int MaxExecutions = 2000;
-        static readonly bool EnableCsvLogging = true;
-        static readonly bool EnableRecording = false;
-        static readonly bool RunAllManipulations = true;
-        // Exact manipulation filenames, with or without .cs.
-        // When nonempty, this list takes priority over variable/value selections.
-        static readonly string[] SelectedManipulationFiles =
+        public sealed class ManipulationRun
         {
-            "ProductionLine_feedLidMaterial_true_to_false_L78.cs"
-        };
-        // Run every variant for these variables, across all values and source lines.
-        // Leave empty to use the variable/value tuple below instead.
-        static readonly string[] SelectedManipulatedVariables =
+            public string FilePath { get; set; }
+            public string GroupPath { get; set; }
+            public string Name => System.IO.Path.GetFileNameWithoutExtension(FilePath);
+            public string Kind => GroupPath.Length == 0 ? "single" : "compound";
+            public string Size => Regex.Match(Name, @"_Compound_K(\d+)_") is Match match && match.Success
+                ? match.Groups[1].Value : "1";
+            public string Folder(RunOptions options, params string[] prefix) =>
+                System.IO.Path.Combine(new[] { options.Root }.Concat(prefix).Concat(new[] { options.Scene, GroupPath }).ToArray());
+        }
+
+        public static class ManipulationFiles
         {
-            "feedLidMaterial"
-        };
-        // True replaces the variant's MP4; false preserves it and adds _1, _2, etc.
-        static readonly bool OverwriteRecordings = true;
-
-        // (variable, nominal value, manipulation); null means any value.
-        // States: ("stateBases", State.State0, State.State31).
-        // Inputs have no nominal state: ("ftPartLeaving", null, "neg").
-        // Input manipulation accepts "neg", "true", "false" (or bool true/false).
-        // Output negations: ("basesConveyor1", null, null) or ("basesConveyor1", null, "neg").
-        // Float inputs: ("positionX", null, null) selects all; ("positionX", null, -1f) selects -1.
-        // Float outputs: ("setX", 1.1f, null) selects every replacement of 1.1f.
-        static readonly (string Variable, object Nominal, object Manipulated) SelectedManipulation =
-            ("setX", 0f, null);
-        // Optional source line restriction; null includes all matching lines.
-        static readonly int? SelectedSourceLine = 132;
-        static string manipulationRoot = $@"D:\Code\factoryio-sdk-master\factoryio-sdk-master\samples\Controllers\Manipulations";
-        static string csvRoot = @"D:\Code\factoryio-sdk-master\factoryio-sdk-master\samples\Controllers\Logs\FaultInjection";
-        static string videoRoot = @"D:\Code\factoryio-sdk-master\factoryio-sdk-master\samples\Controllers\Videos\FaultInjection";
-
-        /// <summary>
-        /// The idea of this sample is to demonstrate that Microsoft Visual Studio can be used as a soft PLC to
-        /// control FACTORY I/O (requires Ultimate Edition).
-        /// </summary>
-        /// <param name="args"></param>
-        static void Main(string[] args)
-        {
-            string sceneManipulationFolder = Path.Combine(manipulationRoot, sceneName);
-            // Fixed per-variant paths allow StreamWriter (append: false) to overwrite prior logs.
-            string csvFolder = Path.Combine(csvRoot, sceneName);
-            string videoFolder = Path.Combine(videoRoot, sceneName);
-
-            string[] manipulationFiles = GetFaultInjectionManipulationFiles(sceneManipulationFolder);
-            System.Diagnostics.Debug.WriteLine($"Found {manipulationFiles.Length} manipulation classes.");
-            if (manipulationFiles.Length == 0)
+            public static ManipulationRun[] Select(SelectionOptions options)
             {
-                string selection = RunAllManipulations ? "all variants"
-                    : SelectedManipulationFiles.Length > 0
-                    ? "files: " + string.Join(", ", SelectedManipulationFiles)
-                    : SelectedManipulatedVariables.Length > 0
-                    ? "variables: " + string.Join(", ", SelectedManipulatedVariables)
-                    : $"{SelectedManipulation} at source line {SelectedSourceLine?.ToString() ?? "any"}";
-                throw new InvalidOperationException($"No manipulations matched {selection} in {sceneManipulationFolder}.");
-            }
-
-            //Stopwatch used to measure elapsed time between cycles
-            Stopwatch stopwatch = new Stopwatch();
-
-            //MemoryBit used to switch FACTORY I/O between edit and run mode
-            MemoryBit start = MemoryMap.Instance.GetBit(MemoryMap.BitCount - 16, MemoryType.Output);
-
-            //MemoryBit used to detect if FACTORY I/O is edit or run mode
-            MemoryBit running = MemoryMap.Instance.GetBit(MemoryMap.BitCount - 16, MemoryType.Input);
-
-            try
-            {
-                foreach (var manipulationFile in manipulationFiles)
+                ControllerScenes.ValidateOptions(options);
+                string Normalize(string group)
                 {
-                    string name = Path.GetFileNameWithoutExtension(manipulationFile);
-                    string relativeFolder = Path.GetDirectoryName(Path.GetRelativePath(sceneManipulationFolder, manipulationFile));
-                    string currentCsvFolder = Path.Combine(csvFolder, relativeFolder);
-                    if (EnableCsvLogging)
-                        Directory.CreateDirectory(currentCsvFolder);
-
-                    string fullClassName = $"Controllers.{name}";
-                    Type controllerType = Type.GetType(fullClassName);
-                    string csvPath = Path.Combine(currentCsvFolder, $"{name}.csv");
-
-                    if (controllerType == null)
+                    switch (group.Replace('\\', '/').Trim('/').ToLowerInvariant())
                     {
-                        Debug.WriteLine($"[SKIP] Could not find controller type {fullClassName}.");
-                        continue;
+                        case "single": return "";
+                        case "compound": return "Compound";
+                        case "compound/round1": return System.IO.Path.Combine("Compound", "Round1");
+                        case "compound/round2": return System.IO.Path.Combine("Compound", "Round2");
+                        default: throw new ArgumentException("Unsupported manipulation group: " + group);
                     }
-
-                    string videoPath = null;
-                    if (EnableRecording)
-                    {
-                        Directory.CreateDirectory(videoFolder);
-                        videoPath = GetRecordingPath(videoFolder, name);
-                        Debug.WriteLine($"Recording screen to {videoPath}");
-                    }
-
-                    Controller controller = null;
-                    List<CsvSignal> loggedSignals = null;
-
-                    stopwatch.Restart();
-
-                    Thread.Sleep(CycleTime);
-
-                    int executionCount = 0;
-                    Stopwatch runStopwatch = Stopwatch.StartNew();
-                    StreamWriter csvWriter = null;
-                    using ScreenRecording recording = EnableRecording ? new ScreenRecording() : null;
-
-                    try
-                    {
-                        recording?.Start(videoPath);
-                        // Complete the preceding stop before resetting outputs and entering Run.
-                        Shutdown(start, running);
-                        ClearSceneOutputs(manipulationFile);
-                        SwitchToRun(start, running);
-                        // Initialize after the mode transition so constructor-only commands survive.
-                        controller = (Controller)Activator.CreateInstance(controllerType);
-                        MemoryMap.Instance.Update();
-                        loggedSignals = EnableCsvLogging ? DiscoverLoggedSignals(manipulationFile, controller) : null;
-                        Debug.WriteLine($"Running controller: {controller.GetType().Name}");
-                        Stopwatch noScans = Stopwatch.StartNew();
-                        stopwatch.Restart();
-                        runStopwatch.Restart();
-                        if (EnableCsvLogging)
-                        {
-                            csvWriter = new StreamWriter(csvPath, false);
-                            WriteCsvHeader(csvWriter, loggedSignals);
-                        }
-
-                        while (!controller.stopSignal)
-                        {
-                            recording?.ThrowIfFailed();
-                            //Update the memory map before executing the controller
-                            MemoryMap.Instance.Update();
-
-                            if (running.Value)
-                            {
-                                stopwatch.Stop();
-
-                                controller.executionCount = executionCount;
-
-                                controller.Execute((int)stopwatch.ElapsedMilliseconds);
-
-                                if (EnableCsvLogging && executionCount % CsvLogIntervalExecutions == 0)
-                                {
-                                    WriteCsvRow(csvWriter, runStopwatch.ElapsedMilliseconds, executionCount, loggedSignals);
-                                }
-
-                                if (controller.captureSignal)
-                                {
-                                    controller.captureSignal = false;
-                                }
-
-                                executionCount++;
-                                noScans.Restart();
-
-                                stopwatch.Restart();
-                            }
-
-                            else if (noScans.ElapsedMilliseconds > 15000)
-                                throw new TimeoutException("Factory I/O has not reported running for 15 seconds.");
-
-                            Thread.Sleep(CycleTime);
-
-                            if (executionCount >= MaxExecutions)
-                                break;
-                        }
-
-                        if (EnableCsvLogging)
-                            WriteCsvRow(csvWriter, runStopwatch.ElapsedMilliseconds, executionCount, loggedSignals);
-                    }
-                    finally
-                    {
-                        try
-                        {
-                            Shutdown(start, running);
-                        }
-                        finally
-                        {
-                            (controller as IDisposable)?.Dispose();
-                            csvWriter?.Dispose();
-                        }
-                    }
-
-                    System.Diagnostics.Debug.WriteLine($"Executed {executionCount} times");
-
                 }
-
+                var candidates = options.Groups.Select(Normalize).Distinct(StringComparer.OrdinalIgnoreCase)
+                    .SelectMany(group =>
+                    {
+                        string folder = System.IO.Path.Combine(options.Root, "Manipulations", options.Scene, group);
+                        return Directory.Exists(folder)
+                            ? Directory.GetFiles(folder, options.Scene + "_*.cs", System.IO.SearchOption.TopDirectoryOnly)
+                                .Select(file => new ManipulationRun { FilePath = file, GroupPath = group })
+                            : Enumerable.Empty<ManipulationRun>();
+                    }).ToArray();
+                ManipulationRun[] selected;
+                if (options.RunAll)
+                    selected = candidates.GroupBy(run => run.GroupPath)
+                        .SelectMany(group => group.OrderBy(run => run.Name, StringComparer.Ordinal))
+                        .Where(run => run.Kind != "compound" || options.CompoundSizes.Length == 0
+                            || options.CompoundSizes.Contains(int.Parse(run.Size, CultureInfo.InvariantCulture))).ToArray();
+                else if (options.Names.Length > 0)
+                {
+                    selected = options.Names.Distinct(StringComparer.OrdinalIgnoreCase).Select(name =>
+                    {
+                        if (System.IO.Path.GetFileName(name) != name)
+                            throw new ArgumentException("Use a filename without directory components: " + name);
+                        string stem = name.EndsWith(".cs", StringComparison.OrdinalIgnoreCase) ? name.Substring(0, name.Length - 3) : name;
+                        var matches = candidates.Where(run => string.Equals(run.Name, stem, StringComparison.OrdinalIgnoreCase)).ToArray();
+                        if (matches.Length != 1)
+                            throw new InvalidOperationException($"Expected exactly one selected manipulation, found {matches.Length}: {name}");
+                        return matches[0];
+                    }).ToArray();
+                }
+                else
+                {
+                    if (options.Variables.Length == 0 && options.Filter == null)
+                        throw new InvalidOperationException("Configure Names, Variables, Filter or RunAll.");
+                    selected = candidates.Where(run => ManipulationNames.Matches(run, options))
+                        .OrderBy(run => run.Name, StringComparer.Ordinal).ToArray();
+                }
+                if (selected.Length == 0) throw new InvalidOperationException("No recovery manipulations selected.");
+                foreach (ManipulationRun run in selected)
+                    if (!typeof(Controller).IsAssignableFrom(ControllerType(run.Name)))
+                        throw new InvalidOperationException("Selected class is not a controller: " + run.Name);
+                return selected;
             }
-            finally
+
+            public static Type ControllerType(string name) => typeof(Controller).Assembly.GetType("Controllers." + name, true);
+        }
+
+        public static class ManipulationNames
+        {
+            public static bool Matches(ManipulationRun run, SelectionOptions options)
             {
-                MemoryMap.Instance.Dispose();
+                if (run.Kind == "compound") return false;
+                string tail = run.Name.Substring(options.Scene.Length + 1);
+                Match line = Regex.Match(tail, @"_L(?<line>\d+)$");
+                if (line.Success) tail = tail.Substring(0, line.Index);
+                string[] patterns =
+                {
+                    @"^(?<variable>\w+?)_(?<nominal>State\d+|true|false|(?:neg_)?\d+(?:_\d+)?f?|incrementCurrentPos)_to_(?<manipulated>.+)$",
+                    @"^(?<variable>\w+?)_to_(?<manipulated>.+)$",
+                    @"^(?<variable>\w+?)_(?:fixed|delivery)_(?<manipulated>.+)$",
+                    @"^(?<variable>\w+?)_(?<manipulated>neg|true|false)$",
+                    @"^(?<variable>\w+)$"
+                };
+                Match match = patterns.Select(pattern => Regex.Match(tail, pattern)).First(candidate => candidate.Success);
+                string variable = match.Groups["variable"].Value;
+                if (options.Variables.Length > 0)
+                    return options.Variables.Contains(variable, StringComparer.OrdinalIgnoreCase);
+                var filter = options.Filter;
+                return string.Equals(variable, filter.Variable, StringComparison.OrdinalIgnoreCase)
+                    && (!filter.SourceLine.HasValue || line.Success
+                        && int.Parse(line.Groups["line"].Value, CultureInfo.InvariantCulture) == filter.SourceLine.Value)
+                    && Value(match.Groups["nominal"].Value, filter.Nominal)
+                    && Value(match.Groups["manipulated"].Success ? match.Groups["manipulated"].Value : "neg", filter.Manipulated);
+            }
+            static bool Value(string token, object selected)
+            {
+                if (selected == null) return true;
+                if (selected is float || selected is double || selected is decimal || selected is int || selected is long)
+                    return decimal.TryParse(token.TrimEnd('f').Replace("neg_", "-").Replace('_', '.'),
+                        NumberStyles.Float, CultureInfo.InvariantCulture, out decimal number)
+                        && number == Convert.ToDecimal(selected, CultureInfo.InvariantCulture);
+                return string.Equals(token, selected is bool bit ? bit ? "true" : "false" : selected.ToString(), StringComparison.OrdinalIgnoreCase);
             }
         }
 
-        static string GetRecordingPath(string folder, string name)
+        static class Csv
         {
-            string path = Path.Combine(folder, name + ".mp4");
-            if (OverwriteRecordings)
+            public static string Escape(string value)
             {
-                if (File.Exists(path))
-                    File.Delete(path);
+                value = value ?? "";
+                return value.IndexOfAny(new[] { ',', '\"', '\r', '\n' }) < 0
+                    ? value : "\"" + value.Replace("\"", "\"\"") + "\"";
+            }
+            public static void Write(StreamWriter writer, IEnumerable<string> values)
+            {
+                writer.WriteLine(string.Join(",", values.Select(Escape)));
+                writer.Flush();
+            }
+        }
+
+        public sealed class LogSignals
+        {
+            public readonly List<string> Names = new List<string>();
+            readonly List<Func<string>> readers = new List<Func<string>>();
+            public IEnumerable<string> Read() => readers.Select(read => read());
+            public static LogSignals Discover(string sourcePath)
+            {
+                var result = new LogSignals();
+                foreach (Match match in Simulation.Declarations(File.ReadAllText(sourcePath)))
+                {
+                    string name = match.Groups["name"].Value, variable = match.Groups["variable"].Value;
+                    var type = (MemoryType)Enum.Parse(typeof(MemoryType), match.Groups["memory"].Value);
+                    Func<string> read;
+                    switch (match.Groups["type"].Value)
+                    {
+                        case "Bit":
+                            MemoryBit bit = MemoryMap.Instance.GetBit(name, type) ?? throw new InvalidOperationException("Missing tag: " + name);
+                            read = () => bit.Value ? "1" : "0"; break;
+                        case "Float":
+                            MemoryFloat number = MemoryMap.Instance.GetFloat(name, type) ?? throw new InvalidOperationException("Missing tag: " + name);
+                            read = () => number.Value.ToString("G", CultureInfo.InvariantCulture); break;
+                        default:
+                            MemoryInt integer = MemoryMap.Instance.GetInt(name, type) ?? throw new InvalidOperationException("Missing tag: " + name);
+                            read = () => integer.Value.ToString(CultureInfo.InvariantCulture); break;
+                    }
+                    result.Names.Add(variable); result.readers.Add(read);
+                }
+                return result;
+            }
+        }
+
+        public static class Simulation
+        {
+            public static MatchCollection Declarations(string source) => Regex.Matches(
+                Regex.Replace(source, @"/\*[\s\S]*?\*/", ""),
+                @"^[ \t]*Memory(?<type>Bit|Float|Int)\s+(?<variable>\w+)\s*=\s*MemoryMap\.Instance\.Get(?:Bit|Float|Int)\(@?""(?<name>[^""]+)"",\s*MemoryType\.(?<memory>Input|Output)\);", RegexOptions.Multiline);
+
+            public static void ResetOutputs(string sourcePath)
+            {
+                foreach (Match match in Declarations(File.ReadAllText(sourcePath)))
+                {
+                    if (match.Groups["memory"].Value != "Output") continue;
+                    string name = match.Groups["name"].Value;
+                    switch (match.Groups["type"].Value)
+                    {
+                        case "Bit":
+                            (MemoryMap.Instance.GetBit(name, MemoryType.Output) ?? throw new InvalidOperationException("Missing tag: " + name)).Value = false; break;
+                        case "Float":
+                            (MemoryMap.Instance.GetFloat(name, MemoryType.Output) ?? throw new InvalidOperationException("Missing tag: " + name)).Value = 0f; break;
+                        case "Int":
+                            (MemoryMap.Instance.GetInt(name, MemoryType.Output) ?? throw new InvalidOperationException("Missing tag: " + name)).Value = 0; break;
+                    }
+                }
+                MemoryMap.Instance.Update();
+            }
+
+            public static void Wait(MemoryBit running, bool expected, int cycle)
+            {
+                var clock = Stopwatch.StartNew();
+                do
+                {
+                    MemoryMap.Instance.Update();
+                    if (running.Value == expected) return;
+                    Thread.Sleep(cycle);
+                } while (clock.ElapsedMilliseconds < 15000);
+                throw new TimeoutException("Factory I/O did not reach the requested Run/Stop state.");
+            }
+
+            public static void Stop(MemoryBit start, MemoryBit running, int cycle)
+            {
+                start.Value = false; MemoryMap.Instance.Update(); Thread.Sleep(500); Wait(running, false, cycle);
+            }
+
+            public static int Scans(Controller controller, MemoryBit running, int? count, RunOptions options,
+                StreamWriter writer = null, LogSignals signals = null, Action firstScan = null, Action beforeScan = null)
+            {
+                var cycle = Stopwatch.StartNew(); var idle = Stopwatch.StartNew(); var elapsed = Stopwatch.StartNew();
+                int scan = 0;
+                void Log() => Csv.Write(writer, new[] { elapsed.ElapsedMilliseconds.ToString(CultureInfo.InvariantCulture),
+                    scan.ToString(CultureInfo.InvariantCulture) }.Concat(signals.Read()));
+                while (!controller.stopSignal && (!count.HasValue || scan < count.Value))
+                {
+                    beforeScan?.Invoke();
+                    MemoryMap.Instance.Update();
+                    if (running.Value)
+                    {
+                        controller.executionCount = scan;
+                        controller.Execute((int)cycle.ElapsedMilliseconds);
+                        if (scan == 0 && firstScan != null) { MemoryMap.Instance.Update(); firstScan(); }
+                        if (writer != null && scan % options.CsvInterval == 0) Log();
+                        controller.captureSignal = false;
+                        scan++; cycle.Restart(); idle.Restart();
+                    }
+                    else if (idle.ElapsedMilliseconds > 15000) throw new TimeoutException("Factory I/O has not reported running for 15 seconds.");
+                    Thread.Sleep(options.CycleTime);
+                }
+                MemoryMap.Instance.Update();
+                if (writer != null) Log();
+                return scan;
+            }
+        }
+
+        public static class RunArtifacts
+        {
+            public static string LogPath(string folder, string name, bool overwrite, string batch)
+            {
+                Directory.CreateDirectory(folder);
+                string stem = overwrite ? name : name + "_" + batch;
+                string path = System.IO.Path.Combine(folder, stem + ".csv");
+                if (overwrite) return path;
+                for (int suffix = 1; File.Exists(path); suffix++)
+                    path = System.IO.Path.Combine(folder, stem + "_" + suffix + ".csv");
                 return path;
             }
-
-            int suffix = 1;
-            while (File.Exists(path))
-                path = Path.Combine(folder, $"{name}_{suffix++}.mp4");
-            return path;
+            public static string VideoPath(string folder, string name, bool overwrite)
+            {
+                Directory.CreateDirectory(folder);
+                string path = System.IO.Path.Combine(folder, name + ".mp4");
+                if (overwrite) { if (File.Exists(path)) File.Delete(path); return path; }
+                for (int suffix = 1; File.Exists(path); suffix++)
+                    path = System.IO.Path.Combine(folder, name + "_" + suffix + ".mp4");
+                return path;
+            }
+            public static void CopyManifest(ManipulationRun run, string folder)
+            {
+                if (run.Kind != "compound") return;
+                string source = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(run.FilePath), "manifest.json");
+                if (!File.Exists(source)) return;
+                Directory.CreateDirectory(folder);
+                File.Copy(source, System.IO.Path.Combine(folder, "manifest.json"), true);
+            }
         }
 
-        // Stop() finalizes MP4 asynchronously; wait before disposing or starting another run.
-        private sealed class ScreenRecording : IDisposable
+        public static class Runner
+        {
+            public static void FaultInjection(FaultOptions options)
+            {
+                if (options.ManipulationScans <= 0) throw new ArgumentException("ManipulationScans must be positive.");
+                ManipulationRun[] runs = ManipulationFiles.Select(options);
+                string batch = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff", CultureInfo.InvariantCulture);
+                WithScene(options, (start, pause, running) =>
+                {
+                    foreach (ManipulationRun run in runs)
+                        Execute(run, options, options.ManipulationScans, "FaultInjection", options.OverwriteCsvLogs,
+                            options.OverwriteRecordings, batch, start, pause, running);
+                });
+            }
+
+            static void WithScene(RunOptions options, Action<MemoryBit, MemoryBit, MemoryBit> action)
+            {
+                try
+                {
+                    var map = MemoryMap.Instance;
+                    action(map.GetBit(MemoryMap.BitCount - 16, MemoryType.Output),
+                        map.GetBit(MemoryMap.BitCount - 48, MemoryType.Output),
+                        map.GetBit(MemoryMap.BitCount - 16, MemoryType.Input));
+                }
+                finally { MemoryMap.Instance.Dispose(); }
+            }
+
+            static (int Scans, TimeSpan Elapsed) Execute(ManipulationRun run, RunOptions options, int? maxScans,
+                string category, bool overwriteLogs, bool overwriteVideos, string batch,
+                MemoryBit start, MemoryBit pause, MemoryBit running)
+            {
+                Controller controller = null;
+                ScreenRecording recording = null;
+                StreamWriter writer = null;
+                try
+                {
+                    if (options.Recording)
+                    {
+                        string folder = run.Folder(options, "Videos", category);
+                        RunArtifacts.CopyManifest(run, folder);
+                        recording = new ScreenRecording(RunArtifacts.VideoPath(folder, run.Name, overwriteVideos));
+                    }
+                    pause.Value = false;
+                    Simulation.Stop(start, running, options.CycleTime);
+                    Simulation.ResetOutputs(run.FilePath);
+                    start.Value = true; MemoryMap.Instance.Update();
+                    Simulation.Wait(running, true, options.CycleTime);
+                    controller = (Controller)Activator.CreateInstance(ManipulationFiles.ControllerType(run.Name));
+                    MemoryMap.Instance.Update();
+                    string message = "Running " + category + ": " + run.Name;
+                    Console.WriteLine(message); Debug.WriteLine(message);
+                    LogSignals signals = null;
+                    if (options.Logging)
+                    {
+                        string folder = run.Folder(options, "Logs", category);
+                        RunArtifacts.CopyManifest(run, folder);
+                        string path = RunArtifacts.LogPath(folder, run.Name, overwriteLogs, batch);
+                        signals = LogSignals.Discover(run.FilePath);
+                        writer = new StreamWriter(new FileStream(path, overwriteLogs ? FileMode.Create : FileMode.CreateNew, FileAccess.Write));
+                        Csv.Write(writer, new[] { "timestamp_ms", "execution_count" }.Concat(signals.Names));
+                    }
+                    var elapsed = Stopwatch.StartNew();
+                    int scans = Simulation.Scans(controller, running, maxScans, options, writer, signals,
+                        beforeScan: () => recording?.ThrowIfFailed());
+                    elapsed.Stop();
+                    return (scans, elapsed.Elapsed);
+                }
+                finally
+                {
+                    // Finalize the last video frame before the scene is stopped/reset.
+                    try { recording?.Dispose(); }
+                    finally
+                    {
+                        try { pause.Value = false; Simulation.Stop(start, running, options.CycleTime); }
+                        finally
+                        {
+                            try { (controller as IDisposable)?.Dispose(); }
+                            finally { writer?.Dispose(); }
+                        }
+                    }
+                }
+            }
+        }
+
+        public sealed class ScreenRecording : IDisposable
         {
             readonly Recorder recorder;
-            readonly ManualResetEventSlim started = new ManualResetEventSlim();
-            readonly ManualResetEventSlim finished = new ManualResetEventSlim();
+            readonly ManualResetEventSlim started = new ManualResetEventSlim(), finished = new ManualResetEventSlim();
             string error;
-            bool requested;
-
-            public ScreenRecording()
+            bool requested, disposed;
+            public ScreenRecording(string path)
             {
-                recorder = Recorder.CreateRecorder(new RecorderOptions
-                {
-                    AudioOptions = new AudioOptions { IsAudioEnabled = false }
-                });
-                recorder.OnStatusChanged += (sender, e) =>
-                {
-                    if (e.Status == RecorderStatus.Recording)
-                        started.Set();
-                };
+                Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path));
+                recorder = Recorder.CreateRecorder(new RecorderOptions { AudioOptions = new AudioOptions { IsAudioEnabled = false } });
+                recorder.OnStatusChanged += (sender, e) => { if (e.Status == RecorderStatus.Recording) started.Set(); };
                 recorder.OnRecordingComplete += (sender, e) => finished.Set();
-                recorder.OnRecordingFailed += (sender, e) =>
+                recorder.OnRecordingFailed += (sender, e) => { error = e.Error; started.Set(); finished.Set(); };
+                try
                 {
-                    error = e.Error;
-                    started.Set();
-                    finished.Set();
-                };
+                    requested = true;
+                    recorder.Record(path);
+                    if (!started.Wait(TimeSpan.FromSeconds(15))) throw new TimeoutException("Screen recording did not start within 15 seconds.");
+                    ThrowIfFailed();
+                }
+                catch { try { Dispose(); } catch { } throw; }
             }
-
-            public void Start(string path)
-            {
-                requested = true;
-                recorder.Record(path);
-                if (!started.Wait(TimeSpan.FromSeconds(15)))
-                    throw new TimeoutException("Screen recording did not start within 15 seconds.");
-                ThrowIfFailed();
-            }
-
             public void ThrowIfFailed()
             {
-                string recordingError = Volatile.Read(ref error);
-                if (recordingError != null)
-                    throw new InvalidOperationException($"Screen recording failed: {recordingError}");
+                string message = Volatile.Read(ref error);
+                if (message != null) throw new InvalidOperationException("Screen recording failed: " + message);
             }
-
             public void Dispose()
             {
+                if (disposed) return;
+                disposed = true;
                 try
                 {
                     if (requested && !finished.IsSet)
                     {
                         recorder.Stop();
-                        if (!finished.Wait(TimeSpan.FromSeconds(30)))
-                            throw new TimeoutException("Screen recording did not finish within 30 seconds.");
+                        if (!finished.Wait(TimeSpan.FromSeconds(30))) throw new TimeoutException("Screen recording did not finish within 30 seconds.");
                     }
                     ThrowIfFailed();
                 }
-                finally
-                {
-                    recorder.Dispose();
-                    started.Dispose();
-                    finished.Dispose();
-                }
+                finally { recorder.Dispose(); started.Dispose(); finished.Dispose(); }
             }
-        }
-
-        static string[] GetFaultInjectionManipulationFiles(string sceneManipulationFolder)
-        {
-            if (!Directory.Exists(sceneManipulationFolder))
-                throw new DirectoryNotFoundException(sceneManipulationFolder);
-            if (RunAllManipulations)
-            {
-                return Directory.GetFiles(sceneManipulationFolder, sceneName + "_*.cs", SearchOption.TopDirectoryOnly)
-                    .OrderBy(path => path, StringComparer.OrdinalIgnoreCase).ToArray();
-            }
-            if (SelectedManipulationFiles.Length > 0)
-                return SelectedManipulationFiles.Select(file =>
-                {
-                    if (Path.GetFileName(file) != file)
-                        throw new ArgumentException("Select a filename, not a path: " + file);
-                    string name = Path.GetFileNameWithoutExtension(file);
-                    if (!name.StartsWith(sceneName + "_", StringComparison.Ordinal))
-                        throw new ArgumentException("Manipulation does not belong to " + sceneName + ": " + file);
-                    string path = Path.Combine(sceneManipulationFolder, name + ".cs");
-                    if (!File.Exists(path))
-                        throw new FileNotFoundException("Selected manipulation not found.", path);
-                    return path;
-                }).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
-            if (SelectedManipulatedVariables.Length == 0 && string.IsNullOrWhiteSpace(SelectedManipulation.Variable))
-                throw new InvalidOperationException("Configure the variable in SelectedManipulation before running.");
-            if (!Directory.Exists(sceneManipulationFolder))
-                throw new DirectoryNotFoundException(sceneManipulationFolder);
-
-            Regex filePattern = new Regex("^" + Regex.Escape(sceneName)
-                + @"_(?<variable>\w+?)_(?:(?<nominal>State\d+|true|false)_to_(?<manipulated>State\d+|true|false)|(?<manipulated>neg|true|false))_L\d+$");
-            Regex outputPattern = new Regex("^" + Regex.Escape(sceneName)
-                + @"_(?<variable>\w+)_L\d+$");
-            Regex floatInputPattern = new Regex("^" + Regex.Escape(sceneName)
-                + @"_(?<variable>\w+)_to_(?<manipulated>(?:neg_)?\d+(?:_\d+)?f)_L\d+$");
-            Regex floatOutputPattern = new Regex("^" + Regex.Escape(sceneName)
-                + @"_(?<variable>\w+?)_(?<nominal>(?:neg_)?\d+(?:_\d+)?f)_to_(?<manipulated>(?:neg_)?\d+(?:_\d+)?f)_L\d+$");
-            string[] files = Directory.GetFiles(sceneManipulationFolder, "*.cs", SearchOption.TopDirectoryOnly);
-
-            bool MatchesValue(string token, object selected)
-            {
-                if (selected == null)
-                    return true;
-                if (selected is float || selected is double || selected is decimal
-                    || selected is int || selected is long)
-                {
-                    return token.EndsWith("f", StringComparison.Ordinal)
-                        && decimal.TryParse(token.Substring(0, token.Length - 1)
-                            .Replace("neg_", "-").Replace("_", "."),
-                            NumberStyles.Float, CultureInfo.InvariantCulture, out decimal value)
-                        && value == Convert.ToDecimal(selected, CultureInfo.InvariantCulture);
-                }
-                return token == (selected is bool bit ? (bit ? "true" : "false") : selected.ToString());
-            }
-
-            bool MatchesSelection(string path)
-            {
-                Match match = filePattern.Match(Path.GetFileNameWithoutExtension(path));
-                if (!match.Success)
-                    match = floatOutputPattern.Match(Path.GetFileNameWithoutExtension(path));
-                if (!match.Success)
-                    match = floatInputPattern.Match(Path.GetFileNameWithoutExtension(path));
-                bool isOutput = !match.Success;
-                if (isOutput)
-                    match = outputPattern.Match(Path.GetFileNameWithoutExtension(path));
-                string fileManipulation = isOutput ? "neg" : match.Groups["manipulated"].Value;
-                if (SelectedManipulatedVariables.Length > 0)
-                    return match.Success && SelectedManipulatedVariables.Contains(
-                        match.Groups["variable"].Value, StringComparer.Ordinal);
-                return match.Success && match.Groups["variable"].Value == SelectedManipulation.Variable
-                    && (!SelectedSourceLine.HasValue || Path.GetFileNameWithoutExtension(path)
-                        .EndsWith($"_L{SelectedSourceLine.Value}", StringComparison.Ordinal))
-                    && MatchesValue(match.Groups["nominal"].Value, SelectedManipulation.Nominal)
-                    && MatchesValue(fileManipulation, SelectedManipulation.Manipulated);
-            }
-
-            return files.Where(MatchesSelection)
-                .OrderBy(path => Path.GetRelativePath(sceneManipulationFolder, path), StringComparer.OrdinalIgnoreCase)
-                .ToArray();
-        }
-
-        static void SwitchToRun(MemoryBit start, MemoryBit running)
-        {
-            start.Value = true;
-            MemoryMap.Instance.Update();
-            WaitForRunState(running, true);
-        }
-
-        static void Shutdown(MemoryBit start, MemoryBit running)
-        {
-            start.Value = false;
-            MemoryMap.Instance.Update();
-            WaitForRunState(running, false);
-            // Allow the scene's stop/reset transition to settle before another variant.
-            Thread.Sleep(500);
-            MemoryMap.Instance.Update();
-        }
-
-        static void WaitForRunState(MemoryBit running, bool expected)
-        {
-            Stopwatch wait = Stopwatch.StartNew();
-            do
-            {
-                MemoryMap.Instance.Update();
-                if (running.Value == expected)
-                    return;
-                Thread.Sleep(CycleTime);
-            } while (wait.ElapsedMilliseconds < 15000);
-            throw new TimeoutException($"Factory I/O did not enter {(expected ? "Run" : "Stop")} mode within 15 seconds.");
-        }
-
-        static void ClearSceneOutputs(string sourcePath)
-        {
-            // Reset only outputs declared by this scene; do not overwrite system control bits.
-            string source = File.ReadAllText(sourcePath);
-            var outputs = Regex.Matches(source,
-                @"Memory(?<type>Bit|Float|Int)\s+\w+\s*=\s*MemoryMap\.Instance\.Get(?:Bit|Float|Int)\(""(?<name>[^""]+)"",\s*MemoryType\.Output\);");
-            foreach (Match output in outputs)
-            {
-                string name = output.Groups["name"].Value;
-                switch (output.Groups["type"].Value)
-                {
-                    case "Bit": MemoryMap.Instance.GetBit(name, MemoryType.Output).Value = false; break;
-                    case "Float": MemoryMap.Instance.GetFloat(name, MemoryType.Output).Value = 0f; break;
-                    case "Int": MemoryMap.Instance.GetInt(name, MemoryType.Output).Value = 0; break;
-                }
-            }
-            MemoryMap.Instance.Update();
-        }
-
-        static List<CsvSignal> DiscoverLoggedSignals(string controllerSourcePath, Controller controller)
-        {
-            List<CsvSignal> signals = new List<CsvSignal>();
-
-            string source = File.ReadAllText(controllerSourcePath);
-            Regex signalPattern = new Regex(
-                @"Memory(?<signalType>Bit|Float|Int)\s+(?<fieldName>\w+)\s*=\s*MemoryMap\.Instance\.Get(?<getterType>Bit|Float|Int)\(""(?<memoryName>[^""]+)"",\s*MemoryType\.(?<memoryType>Input|Output)\);");
-            HashSet<string> seenNames = new HashSet<string>(signals.Select(signal => signal.Name));
-
-            foreach (Match match in signalPattern.Matches(source))
-            {
-                string signalType = match.Groups["signalType"].Value;
-                string getterType = match.Groups["getterType"].Value;
-                if (signalType != getterType)
-                    continue;
-
-                string fieldName = match.Groups["fieldName"].Value;
-                if (!seenNames.Add(fieldName))
-                    continue;
-
-                string memoryName = match.Groups["memoryName"].Value;
-                MemoryType memoryType = (MemoryType)Enum.Parse(typeof(MemoryType), match.Groups["memoryType"].Value);
-
-                if (signalType == "Bit")
-                    TryAddMemoryBit(signals, fieldName, memoryName, memoryType);
-                else if (signalType == "Float")
-                    TryAddMemoryFloat(signals, fieldName, memoryName, memoryType);
-                else
-                {
-                    MemoryInt memoryInt = MemoryMap.Instance.GetInt(memoryName, memoryType);
-                    signals.Add(new CsvSignal(fieldName, () => memoryInt.Value.ToString(CultureInfo.InvariantCulture)));
-                }
-            }
-
-            AddControllerFieldSignal<int>(signals, controller, "counter", value => value.ToString(CultureInfo.InvariantCulture));
-            AddControllerFieldSignal<State>(signals, controller, "stateLids", value => value.ToString());
-            AddControllerFieldSignal<State>(signals, controller, "stateBases", value => value.ToString());
-
-            return signals;
-        }
-
-        static void AddControllerFieldSignal<T>(List<CsvSignal> signals, Controller controller, string fieldName, Func<T, string> formatValue)
-        {
-            FieldInfo field = controller.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-            if (field == null || field.FieldType != typeof(T))
-                return;
-
-            signals.Add(new CsvSignal(fieldName, () => formatValue((T)field.GetValue(controller))));
-        }
-
-        static void AddBitSignal(List<CsvSignal> signals, string csvName, MemoryBit bit)
-        {
-            signals.Add(new CsvSignal(csvName, () => bit.Value ? "1" : "0"));
-        }
-
-        static void AddFloatSignal(List<CsvSignal> signals, string csvName, MemoryFloat memoryFloat)
-        {
-            signals.Add(new CsvSignal(csvName, () => memoryFloat.Value.ToString("G", CultureInfo.InvariantCulture)));
-        }
-
-        static void TryAddMemoryBit(List<CsvSignal> signals, string csvName, string memoryName, MemoryType memoryType)
-        {
-            try
-            {
-                MemoryBit bit = MemoryMap.Instance.GetBit(memoryName, memoryType);
-                if (bit == null)
-                {
-                    Debug.WriteLine($"Skipping CSV log bit '{memoryName}': MemoryMap returned null.");
-                    return;
-                }
-
-                AddBitSignal(signals, csvName, bit);
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"Skipping CSV log bit '{memoryName}': {ex.Message}");
-            }
-        }
-
-        static void TryAddMemoryFloat(List<CsvSignal> signals, string csvName, string memoryName, MemoryType memoryType)
-        {
-            try
-            {
-                MemoryFloat memoryFloat = MemoryMap.Instance.GetFloat(memoryName, memoryType);
-                if (memoryFloat == null)
-                {
-                    Debug.WriteLine($"Skipping CSV log float '{memoryName}': MemoryMap returned null.");
-                    return;
-                }
-
-                AddFloatSignal(signals, csvName, memoryFloat);
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"Skipping CSV log float '{memoryName}': {ex.Message}");
-            }
-        }
-
-        static void WriteCsvHeader(StreamWriter writer, List<CsvSignal> signals)
-        {
-            string header = "timestamp_ms,execution_count," + string.Join(",", signals.Select(signal => EscapeCsv(signal.Name)));
-            writer.WriteLine(header);
-            writer.Flush();
-        }
-
-        static void WriteCsvRow(StreamWriter writer, long elapsedMs, int executionCount, List<CsvSignal> signals)
-        {
-            string[] values = signals
-                .Select(signal => EscapeCsv(signal.ReadValue()))
-                .ToArray();
-
-            writer.WriteLine($"{elapsedMs},{executionCount},{string.Join(",", values)}");
-            writer.Flush();
-        }
-
-        static string EscapeCsv(string value)
-        {
-            if (value.Contains(",") || value.Contains("\""))
-                return $"\"{value.Replace("\"", "\"\"")}\"";
-
-            return value;
         }
 
     }
