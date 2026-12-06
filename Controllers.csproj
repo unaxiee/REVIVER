@@ -12,11 +12,11 @@
 
   <ItemGroup>
     <Compile Remove="Recovery\**\*.cs" />
+    <Compile Remove="Program_Recovery_legacy.cs" />
     <Compile Include="Recovery\runtime.cs" />
     <Compile Include="Recovery\PickPlaceXYZ\state_identification.cs" />
     <Compile Include="Recovery\PickPlaceXYZ\recovery_module_identification.cs" />
-    <Compile Include="Recovery\AssemblerAnalog\state_identification.cs" />
-    <Compile Include="Recovery\AssemblerAnalog\recovery_module_identification.cs" />
+    <Compile Include="Recovery\AssemblerAnalog\recovery_module.cs" />
     <Compile Include="Recovery\ProductionLine\recovery_module.cs" />
     <Compile Include="Recovery\SortingStation\recovery_module.cs" />
     <Compile Include="Recovery\AutomatedWarehouse\recovery_module.cs" />

@@ -10,12 +10,12 @@ namespace Controllers
 {
     public class AssemblerAnalog_setX_0_0f_to_1f_L132 : Controller
     {
-        MemoryBit lidsConveyor1 = MemoryMap.Instance.GetBit("Lids conveyor 1", MemoryType.Output);
-        MemoryBit lidsConveyor2 = MemoryMap.Instance.GetBit("Lids conveyor 2", MemoryType.Output);
+        MemoryBit lidsConveyor1 = MemoryMap.Instance.GetBit("Belt Conveyor (2m) 1 (+)", MemoryType.Output);
+        MemoryBit lidsConveyor2 = MemoryMap.Instance.GetBit("Belt Conveyor (2m) 2 (+)", MemoryType.Output);
         MemoryBit stopBlade1 = MemoryMap.Instance.GetBit("Stop blade 1", MemoryType.Output);
 
-        MemoryBit basesConveyor1 = MemoryMap.Instance.GetBit("Belt Conveyor (2m) 3 (+)", MemoryType.Output);
-        MemoryBit basesConveyor2 = MemoryMap.Instance.GetBit("Belt Conveyor (2m) 2 (+)", MemoryType.Output);
+        MemoryBit basesConveyor1 = MemoryMap.Instance.GetBit("Belt Conveyor (2m) 0 (+)", MemoryType.Output);
+        MemoryBit basesConveyor2 = MemoryMap.Instance.GetBit("Belt Conveyor (6m) 0 (+)", MemoryType.Output);
         MemoryBit stopBlade2 = MemoryMap.Instance.GetBit("Stop blade 2", MemoryType.Output);
 
         MemoryFloat setX = MemoryMap.Instance.GetFloat("Set X", MemoryType.Output);

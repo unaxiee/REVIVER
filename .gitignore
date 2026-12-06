@@ -9,10 +9,10 @@ obj/
 pace_job/
 Recovery/PickPlaceXYZ/.runtime_build
 Recovery/PickPlaceXYZ/recovery_timing_positive_averages.txt
-Recovery/AssemblerAnalog/.runtime_build
 Recovery/ProductionLine/**/.runtime_build/
 Recovery/SortingStation/**/.runtime_build/
 Recovery/AutomatedWarehouse/**/.runtime_build/
+Recovery/AssemblerAnalog/**/.runtime_build
 Scripts/
 share/
 Videos/
