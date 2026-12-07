@@ -42,12 +42,12 @@ namespace Controllers
 
         public Recovery_AssemblerAnalog_setX_1_1f_to_3_0f_L70()
         {
-            lidResumeState = State.State0;
+            lidResumeState = State.State1;
             baseResumeState = State.State1;
             counter.Value = 0;
             grab.Value = false;
-            setX.Value = 3f;
-            setZ.Value = 0f;
+            setX.Value = 1.1f;
+            setZ.Value = 9f;
             lidsConveyor1.Value = lidsConveyor2.Value = false;
             lidRecovery = null;
             lidReady = true;
@@ -77,6 +77,7 @@ namespace Controllers
         void InitializeLidNominal()
         {
             stateLids = lidResumeState;
+            setX.Value = 1.1f;
             rtLidAtPlace.CLK(lidAtPlace.Value);
             grabTimer.PT = 1000;
             grabTimer.IN = stateLids == State.State2;
@@ -140,7 +141,7 @@ namespace Controllers
                 lidsConveyor1.Value = false;
                 setZ.Value = 9;
 
-                if (itemDetected.Value)
+                if (itemDetected.Value && System.Math.Abs(positionX.Value - 1.1f) <= 0.05f)
                 {
                     grabTimer.PT = 1000;
                     grabTimer.IN = true;

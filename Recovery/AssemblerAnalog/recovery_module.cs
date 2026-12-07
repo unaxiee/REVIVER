@@ -58,7 +58,7 @@ namespace Controllers
     [Flags]
     public enum AssemblerAnalogLidRecoveryKind { None = 0, Relocate = 1, Grab = 2, Nominal = 4 }
     public enum AssemblerAnalogGrabMode { Direct, Align, Reverse }
-    public enum AssemblerAnalogBaseRecoveryKind { NoMatch, Nominal, RetrieveTwo, AdjacentBases, Place, RetrieveOne, Reposition }
+    public enum AssemblerAnalogBaseRecoveryKind { NoMatch, Nominal, RetrieveTwo, AdjacentBases, Place, RetrieveOne, Reposition, Relocate }
 
     public sealed class AssemblerAnalogLidRecoveryPlan
     {
@@ -87,6 +87,7 @@ namespace Controllers
         public float? PickupZ { get; set; }
         public AssemblerAnalogRepositionAnalysis RepositionAnalysis { get; set; }
         public bool HasRecoveryOperations => Kind == AssemblerAnalogBaseRecoveryKind.RetrieveTwo
+            || Kind == AssemblerAnalogBaseRecoveryKind.Relocate
             || Kind == AssemblerAnalogBaseRecoveryKind.Reposition
             || Kind == AssemblerAnalogBaseRecoveryKind.RetrieveOne
             || Kind == AssemblerAnalogBaseRecoveryKind.Place
@@ -107,7 +108,7 @@ namespace Controllers
     // Only the AssemblerAnalog scene reads this decision table.
     public sealed class AssemblerAnalogCsvDecision
     {
-        public const string Header = "manipulation_file,group,configured,lid_relocate,lid_grab,lid_grab_reverse,lid_grab_align,lid_nominal,lid_nominal_state,base_nominal,base_nominal_state,base_retrieve_one,base_retrieve_two,base_adjacent_bases,base_first_assembled,base_adjacent_reverse,base_place,base_place_reverse,base_reposition";
+        public const string Header = "manipulation_file,group,configured,lid_relocate,lid_grab,lid_grab_reverse,lid_grab_align,lid_nominal,lid_nominal_state,base_nominal,base_nominal_state,base_retrieve_one,base_retrieve_two,base_adjacent_bases,base_first_assembled,base_adjacent_reverse,base_place,base_place_reverse,base_reposition,base_relocate";
         readonly Dictionary<string, string> values;
         AssemblerAnalogCsvDecision(Dictionary<string, string> values) { this.values = values; }
         public string ManipulationFile => values["manipulation_file"];
@@ -129,6 +130,7 @@ namespace Controllers
         public bool BasePlace => Boolean("base_place");
         public bool BasePlaceReverse => Boolean("base_place_reverse");
         public bool BaseReposition => Boolean("base_reposition");
+        public bool BaseRelocate => Boolean("base_relocate");
 
         bool Boolean(string column)
         {
@@ -201,7 +203,7 @@ namespace Controllers
             if (LidGrab && LidGrabReverse && LidGrabAlign)
                 throw new InvalidDataException("Grab Reverse and Align are mutually exclusive: " + ManipulationFile);
             int count = (BaseNominal ? 1 : 0) + (BaseRetrieveOne ? 1 : 0) + (BaseRetrieveTwo ? 1 : 0)
-                + (BaseAdjacentBases ? 1 : 0) + (BasePlace ? 1 : 0) + (BaseReposition ? 1 : 0);
+                + (BaseAdjacentBases ? 1 : 0) + (BasePlace ? 1 : 0) + (BaseReposition ? 1 : 0) + (BaseRelocate ? 1 : 0);
             if (count != 1) throw new InvalidDataException("Select exactly one base branch in decision.csv: " + ManipulationFile);
         }
         public AssemblerAnalogBranchRecoveryPlan CreatePlan(AssemblerAnalogSnapshot snapshot)
@@ -220,6 +222,7 @@ namespace Controllers
                 : BaseRetrieveOne ? AssemblerAnalogBaseRecoveryKind.RetrieveOne
                 : BaseRetrieveTwo ? AssemblerAnalogBaseRecoveryKind.RetrieveTwo
                 : BaseAdjacentBases ? AssemblerAnalogBaseRecoveryKind.AdjacentBases
+                : BaseRelocate ? AssemblerAnalogBaseRecoveryKind.Relocate
                 : BasePlace ? AssemblerAnalogBaseRecoveryKind.Place : AssemblerAnalogBaseRecoveryKind.Reposition;
             var basis = AssemblerAnalogBaseRecoveryDecider.Decide(snapshot, baseKind,
                 BaseFirstAssembled, BaseAdjacentReverse, BasePlaceReverse);
@@ -314,6 +317,7 @@ namespace Controllers
         public static bool MatchesAdjacentBasesReverse(AssemblerAnalogSnapshot snapshot) => false;
         public static bool MatchesPlace(AssemblerAnalogSnapshot snapshot) => false;
         public static bool MatchesReposition(AssemblerAnalogSnapshot snapshot) => false;
+        public static bool MatchesRelocate(AssemblerAnalogSnapshot snapshot) => false;
         public static bool MatchesPlaceReverse(AssemblerAnalogSnapshot snapshot) => false;
         public static AssemblerAnalogBaseRecoveryPlan Decide(AssemblerAnalogSnapshot snapshot,
             AssemblerAnalogBaseRecoveryKind? testSelection = null, bool? firstBaseAssembledForTesting = null,
@@ -332,7 +336,9 @@ namespace Controllers
                 ? testSelection.Value == AssemblerAnalogBaseRecoveryKind.Place : MatchesPlace(snapshot);
             bool reposition = testSelection.HasValue
                 ? testSelection.Value == AssemblerAnalogBaseRecoveryKind.Reposition : MatchesReposition(snapshot);
-            if ((direct ? 1 : 0) + (reverse ? 1 : 0) + (retrieveOne ? 1 : 0) + (adjacentBases ? 1 : 0) + (place ? 1 : 0) + (reposition ? 1 : 0) > 1)
+            bool relocate = testSelection.HasValue
+                ? testSelection.Value == AssemblerAnalogBaseRecoveryKind.Relocate : MatchesRelocate(snapshot);
+            if ((direct ? 1 : 0) + (reverse ? 1 : 0) + (retrieveOne ? 1 : 0) + (adjacentBases ? 1 : 0) + (place ? 1 : 0) + (reposition ? 1 : 0) + (relocate ? 1 : 0) > 1)
                 throw new InvalidOperationException("Multiple base recovery conditions matched.");
             return new AssemblerAnalogBaseRecoveryPlan
             {
@@ -341,15 +347,17 @@ namespace Controllers
                     : retrieveOne ? AssemblerAnalogBaseRecoveryKind.RetrieveOne
                     : place ? AssemblerAnalogBaseRecoveryKind.Place
                     : reposition ? AssemblerAnalogBaseRecoveryKind.Reposition
+                    : relocate ? AssemblerAnalogBaseRecoveryKind.Relocate
                     : adjacentBases ? AssemblerAnalogBaseRecoveryKind.AdjacentBases : AssemblerAnalogBaseRecoveryKind.NoMatch,
                 BaseState = reposition ? State.State2 : State.State0,
                 FirstBaseAssembled = adjacentBases && (firstBaseAssembledForTesting ?? MatchesFirstBaseAssembled(snapshot)),
                 AdjacentBasesReverse = adjacentBases && (adjacentBasesReverseForTesting ?? MatchesAdjacentBasesReverse(snapshot)),
                 PlaceReverse = place && (placeReverseForTesting ?? MatchesPlaceReverse(snapshot)),
                 Reason = direct ? "No base recovery operations; resume base state 0."
+                    : relocate ? "Lower base blade, reverse both base conveyors until one fresh BaseAtPlace falling edge, stop with blade lowered and resume base state 0."
                     : reposition ? "Lower base blade, reverse both base conveyors to a fresh BaseAtPlace falling edge; raise blade and align using conveyor 1 until BaseAtPlace is true. Keep blade raised while picking up the lid at its last logged release X and pickup Z=9, and replacing at nominal X=8.85/Z=10; release, retract and resume base state 2."
                     : retrieveOne ? "Raise base blade, run only base conveyor 2 forward for 50 scans and stop; lower blade, reverse both base conveyors until a fresh PartLeaving rising edge followed on a later scan by a BaseAtPlace falling edge, stop; run only base conveyor 2 forward for another 50 scans with blade lowered, stop and resume base state 0."
-                    : place ? "Optionally reverse base conveyor 1 for 100 scans first. Keep base blade lowered; return the held base to its logged pickup position, release and retract, reverse base conveyor 1 until a fresh BaseAtPlace falling edge, stop and resume base state 0."
+                    : place ? "Optionally reverse both base conveyors for 150 scans first. Keep base blade lowered; return the held base to its logged pickup position, release and retract, reverse base conveyor 1 until a fresh BaseAtPlace falling edge, stop and resume base state 0."
                     : reverse ? "Lower base blade, reverse both base conveyors until two new BaseAtPlace falling edges, stop and raise base blade, then resume nominal state pair (0, 0)."
                     : adjacentBases ? "Optionally reverse and align bases first, preserving holding. Treat lid branch state 3 as holding a lid; acquire a lid otherwise. If the first base is assembled, advance before placement, otherwise assemble it first. Advance both conveyors 45 scans, complete the second assembly and deliver until one fresh PartLeaving falling edge; resume (0, 0)."
                     : "No base recovery condition matched; identification predicates are placeholders."
@@ -551,6 +559,11 @@ namespace Controllers
         public void Dispose() => Stop();
         static MemoryBit Bit(string tag, MemoryType type) => MemoryMap.Instance.GetBit(tag, type)
             ?? throw new InvalidOperationException("Missing bit tag: " + tag);
+    }
+
+    public sealed class AssemblerAnalogRelocateBase : AssemblerAnalogReverseBaseConveyors
+    {
+        public AssemblerAnalogRelocateBase() : base(1, false) { }
     }
 
     public sealed class AssemblerAnalogRetrieveOne : AssemblerAnalogReverseBaseConveyors
@@ -991,7 +1004,8 @@ namespace Controllers
             {
                 case Phase.InitialReverse:
                     belts[1].Value = true;
-                    if (++initialReverseScans >= 100) phase = Phase.Lift;
+                    belts[3].Value = true;
+                    if (++initialReverseScans >= 150) phase = Phase.Lift;
                     break;
                 case Phase.Lift:
                     setZ.Value = 0f;
@@ -1235,8 +1249,19 @@ namespace Controllers
             var lidArrival = new Regex(@"if\s*\(\s*rtLidAtPlace\.Q\s*\)");
             if (lidArrival.Matches(lidBody).Count != 1)
                 throw new InvalidOperationException("Expected one nominal lid-arrival transition.");
-            lidBody = lidArrival.Replace(lidBody,
-                "if ((rtLidAtPlace.Q || lidAtPlace.Value) && System.Math.Abs(positionX.Value - 1.1f) <= 0.05f)");
+            bool nominalLid = plan.Lid.Kind == AssemblerAnalogLidRecoveryKind.Nominal;
+            string lidArrivalCondition = "if ((rtLidAtPlace.Q || lidAtPlace.Value) && System.Math.Abs(positionX.Value - 1.1f) <= 0.05f";
+            if (nominalLid && plan.Lid.LidState == State.State0)
+                lidArrivalCondition += " && System.Math.Abs(positionZ.Value) <= 0.05f";
+            lidBody = lidArrival.Replace(lidBody, lidArrivalCondition + ")");
+            if (nominalLid && plan.Lid.LidState == State.State1)
+            {
+                var itemDetection = new Regex(@"if\s*\(\s*itemDetected\.Value\s*\)");
+                if (itemDetection.Matches(lidBody).Count != 1)
+                    throw new InvalidOperationException("Expected one nominal lid pickup transition.");
+                lidBody = itemDetection.Replace(lidBody,
+                    "if (itemDetected.Value && System.Math.Abs(positionX.Value - 1.1f) <= 0.05f)");
+            }
             string methods = @"IAssemblerAnalogRecoveryBranch lidRecovery;
         IAssemblerAnalogRecoveryBranch baseRecovery;
         bool lidReady, baseReady, recoveryComplete;
@@ -1252,6 +1277,7 @@ namespace Controllers
         void InitializeLidNominal()
         {
             stateLids = lidResumeState;
+            __LID_POSITION_INITIALIZATION__
             rtLidAtPlace.CLK(lidAtPlace.Value);
             grabTimer.PT = 1000;
             grabTimer.IN = stateLids == State.State2;
@@ -1311,8 +1337,12 @@ namespace Controllers
                 RecoveryStartTimestamp = System.Diagnostics.Stopwatch.GetTimestamp();
         }" : "";
             methods = methods.Replace("__TIMING_MEMBERS__", timingMembers)
+                .Replace("__LID_POSITION_INITIALIZATION__", nominalLid && plan.Lid.LidState == State.State1
+                    ? "setX.Value = 1.1f;"
+                    : nominalLid && plan.Lid.LidState == State.State0 ? "setZ.Value = 0f;" : "")
                 .Replace("__BASE_RECOVERY_FACTORY__", plan.Base.Kind == AssemblerAnalogBaseRecoveryKind.RetrieveTwo
                     ? "new AssemblerAnalogReverseBaseConveyors()"
+                    : plan.Base.Kind == AssemblerAnalogBaseRecoveryKind.Relocate ? "new AssemblerAnalogRelocateBase()"
                     : plan.Base.Kind == AssemblerAnalogBaseRecoveryKind.RetrieveOne ? "new AssemblerAnalogRetrieveOne()"
                     : plan.Base.Kind == AssemblerAnalogBaseRecoveryKind.Reposition
                         ? "new AssemblerAnalogReposition(" + plan.Base.PickupX.Value.ToString("R", CultureInfo.InvariantCulture)
