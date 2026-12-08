@@ -1,0 +1,4949 @@
+{
+  "scene": "AutomatedWarehouse",
+  "source_sha256": "5c2c3a429dab41b49063c2806dbbe3549f40d1dd14e0aad3c1d0c43ca275bec1",
+  "seed": 42,
+  "requested_count": 50,
+  "sizes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "candidate_pool": 64,
+  "max_attempts": 100000,
+  "scope": "Selected (actuator variable, line number) assignments inside Execute only; constructor unchanged.",
+  "site_count": 9,
+  "excluded_actuators": "Names containing backward (case-insensitive).",
+  "excluded_sites": [
+    "targetPosition@L64"
+  ],
+  "int_values": {
+    "targetPosition": [
+      0,
+      2
+    ]
+  },
+  "float_domain": "Explicit overrides, otherwise [0, 10] inclusive with step 0.1.",
+  "sites": [
+    {
+      "site": "forksLeft@L78",
+      "variable": "forksLeft",
+      "line": 78,
+      "original": "true",
+      "type": "Bit",
+      "tag": "Forks Left",
+      "values": [
+        "false"
+      ]
+    },
+    {
+      "site": "lift@L85",
+      "variable": "lift",
+      "line": 85,
+      "original": "true",
+      "type": "Bit",
+      "tag": "Lift",
+      "values": [
+        "false"
+      ]
+    },
+    {
+      "site": "forksLeft@L92",
+      "variable": "forksLeft",
+      "line": 92,
+      "original": "false",
+      "type": "Bit",
+      "tag": "Forks Left",
+      "values": [
+        "true"
+      ]
+    },
+    {
+      "site": "targetPosition@L99",
+      "variable": "targetPosition",
+      "line": 99,
+      "original": "++currentPos",
+      "type": "Int",
+      "tag": "Target Position",
+      "values": [
+        "0",
+        "2"
+      ]
+    },
+    {
+      "site": "forksRight@L112",
+      "variable": "forksRight",
+      "line": 112,
+      "original": "true",
+      "type": "Bit",
+      "tag": "Forks Right",
+      "values": [
+        "false"
+      ]
+    },
+    {
+      "site": "lift@L119",
+      "variable": "lift",
+      "line": 119,
+      "original": "false",
+      "type": "Bit",
+      "tag": "Lift",
+      "values": [
+        "true"
+      ]
+    },
+    {
+      "site": "forksRight@L126",
+      "variable": "forksRight",
+      "line": 126,
+      "original": "false",
+      "type": "Bit",
+      "tag": "Forks Right",
+      "values": [
+        "true"
+      ]
+    },
+    {
+      "site": "entryConveyor@L132",
+      "variable": "entryConveyor",
+      "line": 132,
+      "original": "atLoad.Value",
+      "type": "Bit",
+      "tag": "Entry Conveyor",
+      "values": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "site": "loadConveyor@L132",
+      "variable": "loadConveyor",
+      "line": 132,
+      "original": "atLoad.Value",
+      "type": "Bit",
+      "tag": "Load Conveyor",
+      "values": [
+        "false",
+        "true"
+      ]
+    }
+  ],
+  "budget_basis": "site-combinations",
+  "allocation_weights": {
+    "2": 36,
+    "3": 84,
+    "4": 126,
+    "5": 126,
+    "6": 84,
+    "7": 36,
+    "8": 9,
+    "9": 1
+  },
+  "capacity_by_size": {
+    "2": 63,
+    "3": 190,
+    "4": 363,
+    "5": 456,
+    "6": 377,
+    "7": 198,
+    "8": 60,
+    "9": 8
+  },
+  "remaining_capacity_by_size": {
+    "2": 56,
+    "3": 173,
+    "4": 338,
+    "5": 431,
+    "6": 360,
+    "7": 191,
+    "8": 58,
+    "9": 8
+  },
+  "history_sources": [
+    {
+      "path": "D:\\Code\\factoryio-sdk-master\\factoryio-sdk-master\\samples\\Controllers\\Manipulations\\Compound\\AutomatedWarehouse\\manifest.json",
+      "sha256": "3e6e66f7a7b70f3ebb1b7a6523484621c7b8433d697b4c4936fa0672518c8854"
+    }
+  ],
+  "history_configurations": [
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "false"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ]
+    ],
+    [
+      [
+        "entryConveyor@L132",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L78",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "forksLeft@L92",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ]
+    ],
+    [
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ]
+    ],
+    [
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "forksRight@L112",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ]
+    ],
+    [
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ],
+    [
+      [
+        "forksRight@L126",
+        "true"
+      ],
+      [
+        "loadConveyor@L132",
+        "false"
+      ]
+    ],
+    [
+      [
+        "lift@L119",
+        "true"
+      ],
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "loadConveyor@L132",
+        "true"
+      ],
+      [
+        "targetPosition@L99",
+        "0"
+      ]
+    ],
+    [
+      [
+        "lift@L85",
+        "false"
+      ],
+      [
+        "targetPosition@L99",
+        "2"
+      ]
+    ]
+  ],
+  "quotas": {
+    "2": 4,
+    "3": 8,
+    "4": 13,
+    "5": 12,
+    "6": 8,
+    "7": 4,
+    "8": 1,
+    "9": 0
+  },
+  "coverage": {
+    "attempts": 290,
+    "history_count": 100,
+    "coverage_scope": "Historical unique configurations plus new configurations.",
+    "by_size": {
+      "2": 4,
+      "3": 8,
+      "4": 13,
+      "5": 12,
+      "6": 8,
+      "7": 4,
+      "8": 1
+    },
+    "by_site": {
+      "forksLeft@L78": 72,
+      "lift@L85": 79,
+      "forksLeft@L92": 76,
+      "targetPosition@L99": 77,
+      "forksRight@L112": 77,
+      "lift@L119": 74,
+      "forksRight@L126": 76,
+      "entryConveyor@L132": 77,
+      "loadConveyor@L132": 77
+    },
+    "by_variable": {
+      "entryConveyor": 77,
+      "forksLeft": 148,
+      "forksRight": 153,
+      "lift": 153,
+      "loadConveyor": 77,
+      "targetPosition": 77
+    },
+    "by_site_value": {
+      "forksLeft@L78": {
+        "false": 72
+      },
+      "lift@L85": {
+        "false": 79
+      },
+      "forksLeft@L92": {
+        "true": 76
+      },
+      "targetPosition@L99": {
+        "0": 41,
+        "2": 36
+      },
+      "forksRight@L112": {
+        "false": 77
+      },
+      "lift@L119": {
+        "true": 74
+      },
+      "forksRight@L126": {
+        "true": 76
+      },
+      "entryConveyor@L132": {
+        "false": 46,
+        "true": 31
+      },
+      "loadConveyor@L132": {
+        "false": 33,
+        "true": 44
+      }
+    },
+    "by_pair": {
+      "entryConveyor@L132 + forksLeft@L78": 39,
+      "entryConveyor@L132 + forksLeft@L92": 37,
+      "entryConveyor@L132 + forksRight@L112": 39,
+      "entryConveyor@L132 + forksRight@L126": 39,
+      "entryConveyor@L132 + lift@L119": 40,
+      "entryConveyor@L132 + lift@L85": 41,
+      "entryConveyor@L132 + loadConveyor@L132": 40,
+      "entryConveyor@L132 + targetPosition@L99": 39,
+      "forksLeft@L78 + forksLeft@L92": 37,
+      "forksLeft@L78 + forksRight@L112": 36,
+      "forksLeft@L78 + forksRight@L126": 38,
+      "forksLeft@L78 + lift@L119": 36,
+      "forksLeft@L78 + lift@L85": 36,
+      "forksLeft@L78 + loadConveyor@L132": 37,
+      "forksLeft@L78 + targetPosition@L99": 36,
+      "forksLeft@L92 + forksRight@L112": 37,
+      "forksLeft@L92 + forksRight@L126": 37,
+      "forksLeft@L92 + lift@L119": 39,
+      "forksLeft@L92 + lift@L85": 38,
+      "forksLeft@L92 + loadConveyor@L132": 35,
+      "forksLeft@L92 + targetPosition@L99": 38,
+      "forksRight@L112 + forksRight@L126": 39,
+      "forksRight@L112 + lift@L119": 38,
+      "forksRight@L112 + lift@L85": 38,
+      "forksRight@L112 + loadConveyor@L132": 39,
+      "forksRight@L112 + targetPosition@L99": 36,
+      "forksRight@L126 + lift@L119": 39,
+      "forksRight@L126 + lift@L85": 40,
+      "forksRight@L126 + loadConveyor@L132": 39,
+      "forksRight@L126 + targetPosition@L99": 39,
+      "lift@L119 + lift@L85": 41,
+      "lift@L119 + loadConveyor@L132": 36,
+      "lift@L119 + targetPosition@L99": 40,
+      "lift@L85 + loadConveyor@L132": 38,
+      "lift@L85 + targetPosition@L99": 41,
+      "loadConveyor@L132 + targetPosition@L99": 37
+    },
+    "pairs_covered": 36,
+    "pairs_possible": 36
+  },
+  "runs": [
+    {
+      "file": "AutomatedWarehouse_Compound_K2_759813f17d3a.cs",
+      "class": "AutomatedWarehouse_Compound_K2_759813f17d3a",
+      "size": 2,
+      "mutations": [
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K3_04a66fdf59b4.cs",
+      "class": "AutomatedWarehouse_Compound_K3_04a66fdf59b4",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K4_f9fb3178d366.cs",
+      "class": "AutomatedWarehouse_Compound_K4_f9fb3178d366",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K5_363f6199de43.cs",
+      "class": "AutomatedWarehouse_Compound_K5_363f6199de43",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K6_1fec2a28e144.cs",
+      "class": "AutomatedWarehouse_Compound_K6_1fec2a28e144",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K7_16f10d4f8acd.cs",
+      "class": "AutomatedWarehouse_Compound_K7_16f10d4f8acd",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K8_af847687f355.cs",
+      "class": "AutomatedWarehouse_Compound_K8_af847687f355",
+      "size": 8,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K2_2185947f4238.cs",
+      "class": "AutomatedWarehouse_Compound_K2_2185947f4238",
+      "size": 2,
+      "mutations": [
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K3_640abb15f544.cs",
+      "class": "AutomatedWarehouse_Compound_K3_640abb15f544",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K4_492d78237b27.cs",
+      "class": "AutomatedWarehouse_Compound_K4_492d78237b27",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "2",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K5_2710994b7c94.cs",
+      "class": "AutomatedWarehouse_Compound_K5_2710994b7c94",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K6_2a21cf90fbf4.cs",
+      "class": "AutomatedWarehouse_Compound_K6_2a21cf90fbf4",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "2",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K7_39961e9517fb.cs",
+      "class": "AutomatedWarehouse_Compound_K7_39961e9517fb",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K2_fffbd068a3eb.cs",
+      "class": "AutomatedWarehouse_Compound_K2_fffbd068a3eb",
+      "size": 2,
+      "mutations": [
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K3_fd251bded3dd.cs",
+      "class": "AutomatedWarehouse_Compound_K3_fd251bded3dd",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K4_a082f6fe5ead.cs",
+      "class": "AutomatedWarehouse_Compound_K4_a082f6fe5ead",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "2",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K5_1b7ff14ff3ad.cs",
+      "class": "AutomatedWarehouse_Compound_K5_1b7ff14ff3ad",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K6_8f1c9c08830e.cs",
+      "class": "AutomatedWarehouse_Compound_K6_8f1c9c08830e",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "2",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K7_1f634e2c0fc1.cs",
+      "class": "AutomatedWarehouse_Compound_K7_1f634e2c0fc1",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "2",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K2_74a158ec11b0.cs",
+      "class": "AutomatedWarehouse_Compound_K2_74a158ec11b0",
+      "size": 2,
+      "mutations": [
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K3_d8e6fc5f8a08.cs",
+      "class": "AutomatedWarehouse_Compound_K3_d8e6fc5f8a08",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K4_f25440dbfb55.cs",
+      "class": "AutomatedWarehouse_Compound_K4_f25440dbfb55",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K5_ab41e469c899.cs",
+      "class": "AutomatedWarehouse_Compound_K5_ab41e469c899",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K6_df6b5d4a8d85.cs",
+      "class": "AutomatedWarehouse_Compound_K6_df6b5d4a8d85",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K7_17b3bc55bf94.cs",
+      "class": "AutomatedWarehouse_Compound_K7_17b3bc55bf94",
+      "size": 7,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "2",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K3_537396a3ace9.cs",
+      "class": "AutomatedWarehouse_Compound_K3_537396a3ace9",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K4_c8ce2db3c11f.cs",
+      "class": "AutomatedWarehouse_Compound_K4_c8ce2db3c11f",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "2",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K5_d50b698510d2.cs",
+      "class": "AutomatedWarehouse_Compound_K5_d50b698510d2",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K6_15352e98d126.cs",
+      "class": "AutomatedWarehouse_Compound_K6_15352e98d126",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "2",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K3_6fc2509129cf.cs",
+      "class": "AutomatedWarehouse_Compound_K3_6fc2509129cf",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K4_83eb55e7b78e.cs",
+      "class": "AutomatedWarehouse_Compound_K4_83eb55e7b78e",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K5_9fada688e79a.cs",
+      "class": "AutomatedWarehouse_Compound_K5_9fada688e79a",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K6_99883295d6ca.cs",
+      "class": "AutomatedWarehouse_Compound_K6_99883295d6ca",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K3_dd06cc951c8c.cs",
+      "class": "AutomatedWarehouse_Compound_K3_dd06cc951c8c",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K4_872b6cc0c296.cs",
+      "class": "AutomatedWarehouse_Compound_K4_872b6cc0c296",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "2",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K5_0a96f0e71632.cs",
+      "class": "AutomatedWarehouse_Compound_K5_0a96f0e71632",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K6_de09e8145985.cs",
+      "class": "AutomatedWarehouse_Compound_K6_de09e8145985",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K3_a71d4fccdf8d.cs",
+      "class": "AutomatedWarehouse_Compound_K3_a71d4fccdf8d",
+      "size": 3,
+      "mutations": [
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K4_f4fc4fc24699.cs",
+      "class": "AutomatedWarehouse_Compound_K4_f4fc4fc24699",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K5_c06392e63e57.cs",
+      "class": "AutomatedWarehouse_Compound_K5_c06392e63e57",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K6_3f51383ef7ae.cs",
+      "class": "AutomatedWarehouse_Compound_K6_3f51383ef7ae",
+      "size": 6,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K4_71d19d547e38.cs",
+      "class": "AutomatedWarehouse_Compound_K4_71d19d547e38",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K5_5a96561e2797.cs",
+      "class": "AutomatedWarehouse_Compound_K5_5a96561e2797",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "forksLeft@L92",
+          "variable": "forksLeft",
+          "line": 92,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K4_d9e712ab1d6d.cs",
+      "class": "AutomatedWarehouse_Compound_K4_d9e712ab1d6d",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K5_e22115d41176.cs",
+      "class": "AutomatedWarehouse_Compound_K5_e22115d41176",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K4_f5f390f8d9ab.cs",
+      "class": "AutomatedWarehouse_Compound_K4_f5f390f8d9ab",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K5_be5364b39228.cs",
+      "class": "AutomatedWarehouse_Compound_K5_be5364b39228",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L112",
+          "variable": "forksRight",
+          "line": 112,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K4_71a4b75baf40.cs",
+      "class": "AutomatedWarehouse_Compound_K4_71a4b75baf40",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "forksLeft@L78",
+          "variable": "forksLeft",
+          "line": 78,
+          "type": "Bit",
+          "tag": "Forks Left",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K5_aeb41fdab654.cs",
+      "class": "AutomatedWarehouse_Compound_K5_aeb41fdab654",
+      "size": 5,
+      "mutations": [
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "0",
+          "changed": true
+        },
+        {
+          "site": "lift@L119",
+          "variable": "lift",
+          "line": 119,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "entryConveyor@L132",
+          "variable": "entryConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Entry Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "true",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "file": "AutomatedWarehouse_Compound_K4_d847438bb1a7.cs",
+      "class": "AutomatedWarehouse_Compound_K4_d847438bb1a7",
+      "size": 4,
+      "mutations": [
+        {
+          "site": "lift@L85",
+          "variable": "lift",
+          "line": 85,
+          "type": "Bit",
+          "tag": "Lift",
+          "original": "true",
+          "replacement": "false",
+          "changed": true
+        },
+        {
+          "site": "targetPosition@L99",
+          "variable": "targetPosition",
+          "line": 99,
+          "type": "Int",
+          "tag": "Target Position",
+          "original": "++currentPos",
+          "replacement": "2",
+          "changed": true
+        },
+        {
+          "site": "forksRight@L126",
+          "variable": "forksRight",
+          "line": 126,
+          "type": "Bit",
+          "tag": "Forks Right",
+          "original": "false",
+          "replacement": "true",
+          "changed": true
+        },
+        {
+          "site": "loadConveyor@L132",
+          "variable": "loadConveyor",
+          "line": 132,
+          "type": "Bit",
+          "tag": "Load Conveyor",
+          "original": "atLoad.Value",
+          "replacement": "false",
+          "changed": true
+        }
+      ]
+    }
+  ]
+}

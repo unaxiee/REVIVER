@@ -1,0 +1,17 @@
+Average time components per split and label from recovery_timing_positive.csv
+Labels misalignment_first_box, misalignment_second_box, and misalignment_third_box are aggregated as misalignment_box.
+Column script_write_compilation_load_ms is the sum of script_write_ms and compilation_load_ms.
+Rows labeled weighted_average are weighted by n within each split.
+
+| split | label | n | state_identification_ms | recovery_module_identification_ms | script_write_compilation_load_ms | recovery_execution_ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| testing | misalignment_beltconveyor | 5 | 0.122 | 22.87 | 1465.705 | 1244.4 |
+| testing | misalignment_box | 15 | 0.113 | 20.929 | 1271.675 | 14090.4 |
+| testing | overflow | 9 | 0.052 | 16.746 | 1275.964 | 24809.111 |
+| testing | underflow | 6 | 0.238 | 33.528 | 1422.485 | 4224.667 |
+| testing | weighted_average | 35 | 0.12 | 22.291 | 1326.349 | 13320.229 |
+| training | misalignment_beltconveyor | 13 | 0.033 | 18.867 | 1291.549 | 1199.538 |
+| training | misalignment_box | 42 | 0.023 | 14.625 | 1276.188 | 14370.976 |
+| training | overflow | 20 | 0.042 | 15.839 | 1283.565 | 21722.05 |
+| training | underflow | 13 | 0.243 | 22.294 | 1289.472 | 4119.846 |
+| training | weighted_average | 88 | 0.061 | 16.66 | 1282.096 | 12581.523 |
