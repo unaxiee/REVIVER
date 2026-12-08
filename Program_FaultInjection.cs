@@ -410,7 +410,7 @@ namespace Controllers
                     LogSignals signals = null;
                     if (options.Logging)
                     {
-                        string folder = run.Folder(options, "Logs", category);
+                        string folder = run.Folder(options, "Logs");
                         RunArtifacts.CopyManifest(run, folder);
                         string path = RunArtifacts.LogPath(folder, run.Name, overwriteLogs, batch);
                         signals = LogSignals.Discover(run.FilePath);

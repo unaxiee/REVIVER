@@ -45,7 +45,6 @@ namespace Controllers
 
         int counter;
 
-        int exitBox = 0;
 
         public PickPlaceXYZ()
         {
@@ -85,8 +84,10 @@ namespace Controllers
             if (pickingState == State.State0) //Waiting for part and box
             {
                 grabState = State.State0;
+                spZ.Value = 0f;
                 
-                if (!partAtPlace.Value && !boxAtPlace.Value && counter < 3)
+                if (!partAtPlace.Value && !boxAtPlace.Value && counter < 3
+                    && Near(posZ.Value, 0f, 0.01f))
                     pickingState = State.State1;
 
 
@@ -214,7 +215,6 @@ namespace Controllers
                 {
                     counter = 0;
                     exitConveyor.Value = false;
-                    exitBox++;
                 }
             }
             else
@@ -237,9 +237,6 @@ namespace Controllers
             //     exitGreen.Value = false;
             // }
 
-            if (exitBox == 1) {
-                stopSignal = true;
-            }
 
             #endregion
         }

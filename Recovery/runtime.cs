@@ -109,7 +109,7 @@ namespace Controllers
     {
         public static string Validate(string scene)
         {
-            string canonical = new[] { "ProductionLine", "SortingStation", "AutomatedWarehouse", "AssemblerAnalog" }
+            string canonical = new[] { "ProductionLine", "SortingStation", "AutomatedWarehouse", "AssemblerAnalog", "PickPlaceXYZ" }
                 .FirstOrDefault(name => string.Equals(name, scene, StringComparison.OrdinalIgnoreCase));
             return canonical ?? throw new ArgumentException("Unsupported scene: " + scene);
         }

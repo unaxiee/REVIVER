@@ -237,9 +237,6 @@ namespace Controllers
             //     exitGreen.Value = false;
             // }
 
-            if (exitBox == 1) {
-                stopSignal = true;
-            }
 
             #endregion
         }

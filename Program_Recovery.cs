@@ -8,25 +8,24 @@ using EngineIO;
 
 namespace Controllers
 {
-    // Entry point shared by ProductionLine, SortingStation and AutomatedWarehouse.
+    // Scene-specific identification and recovery generation live in each scene module.
     class Program_Recovery
     {
         static readonly RecoveryOptions Options = new RecoveryOptions
         {
             Root = @"D:\Code\factoryio-sdk-master\factoryio-sdk-master\samples\Controllers",
-            Scene = "AutomatedWarehouse",
+            Scene = "PickPlaceXYZ",
             // Available groups: single, compound, compound/round1, compound/round2.
-            Groups = new[] { "single" },
+            Groups = new[] { "compound" },
             RunAll = false,
-            Names = new[]
+            Names = new string[]
             {
-                "AutomatedWarehouse_state_State8_to_State2_L115",
-                "AutomatedWarehouse_state_State8_to_State9_L115",
-                "AutomatedWarehouse_state_State9_to_State2_L122",
-                "AutomatedWarehouse_state_State9_to_State3_L122"
+                "PickPlaceXYZ_Compound_K17_1a21795fd671.cs",
+                "PickPlaceXYZ_Compound_K17_b620027d146f.cs",
+                "PickPlaceXYZ_Compound_K18_54d6def251c8.cs"
             },
-            ManipulationScans = 1500,
-            RecoveryScans = 1500,
+            ManipulationScans = 500,
+            RecoveryScans = 2500,
             CycleTime = 8,
             CsvInterval = 1,
             Logging = true,
@@ -37,9 +36,14 @@ namespace Controllers
         static readonly Dictionary<string, IRecoverySceneModule> Modules =
             new Dictionary<string, IRecoverySceneModule>(StringComparer.OrdinalIgnoreCase)
             {
+                ["PickPlaceXYZ"] = new PickPlaceXYZRecoverySceneModule(),
                 ["ProductionLine"] = new ProductionLineRecoverySceneModule(),
                 ["SortingStation"] = new SortingStationRecoverySceneModule(),
-                ["AutomatedWarehouse"] = new AutomatedWarehouseRecoverySceneModule()
+                ["AutomatedWarehouse"] = new AutomatedWarehouseRecoverySceneModule(),
+                ["AssemblerAnalog"] = new AssemblerAnalogRecoverySceneModule
+                {
+                    DecisionCsvPath = Path.Combine(Options.Root, "Recovery", "AssemblerAnalog", "decision.csv")
+                }
             };
 
         static void Main(string[] args)
@@ -51,6 +55,8 @@ namespace Controllers
             if (Options.CycleTime <= 0 || Options.CsvInterval <= 0 || Options.ManipulationScans <= 0 || Options.RecoveryScans <= 0)
                 throw new ArgumentException("Scan counts and intervals must be positive.");
             RecoveryRun[] runs = RecoveryFiles.Select(Options);
+            if (module is AssemblerAnalogRecoverySceneModule assemblerAnalog)
+                assemblerAnalog.ValidateDecisions(runs.Select(run => run.Name));
             string batch = DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fff");
             try
             {
@@ -88,7 +94,7 @@ namespace Controllers
                 string logPath = null;
                 if (Options.Logging)
                 {
-                    string folder = run.Folder(Options, "Logs", "FaultInjection");
+                    string folder = run.Folder(Options, "Logs");
                     Directory.CreateDirectory(folder);
                     logPath = Path.Combine(folder, run.Name + ".csv");
                     RecoverySignals signals = RecoverySignals.Discover(run.FilePath);
