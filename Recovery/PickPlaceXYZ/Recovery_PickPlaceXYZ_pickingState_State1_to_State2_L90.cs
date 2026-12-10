@@ -1,4 +1,4 @@
-﻿//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
 // FACTORY I/O (SDK)
 //
 // Copyright (C) Real Games. All rights reserved.
@@ -10,13 +10,13 @@ using EngineIO;
 
 namespace Controllers
 {
-    public class PickPlaceXYZ_posX_to_8_3f_posY_to_5_5f_L101 : Controller
+    public class Recovery_PickPlaceXYZ_pickingState_State1_to_State2_L90 : Controller, IRecoveryExecutionTiming
     {
         MemoryBit partConveyorForward = MemoryMap.Instance.GetBit("Belt Conveyor (4m) 1 (+)", MemoryType.Output);
         MemoryBit partConveyorBackward = MemoryMap.Instance.GetBit("Belt Conveyor (4m) 1 (-)", MemoryType.Output);
         MemoryBit boxConveyorForward = MemoryMap.Instance.GetBit("Roller Conveyor (6m) 1 (+)", MemoryType.Output);
         MemoryBit boxConveyorBackward = MemoryMap.Instance.GetBit("Roller Conveyor (6m) 1 (-)", MemoryType.Output);
-        MemoryBit exitConveyor = MemoryMap.Instance.GetBit("Exit conveyor", MemoryType.Output);
+        MemoryBit exitConveyor = MemoryMap.Instance.GetBit("Roller Conveyor (4m) 1 (+)", MemoryType.Output);
         MemoryBit grab = MemoryMap.Instance.GetBit("Grab", MemoryType.Output);
         MemoryBit c = MemoryMap.Instance.GetBit("C +", MemoryType.Output);
         MemoryFloat spX = MemoryMap.Instance.GetFloat("SP X", MemoryType.Output);
@@ -45,9 +45,8 @@ namespace Controllers
 
         int counter;
 
-        int exitBox = 0;
 
-        public PickPlaceXYZ_posX_to_8_3f_posY_to_5_5f_L101()
+        public Recovery_PickPlaceXYZ_pickingState_State1_to_State2_L90()
         {
             partConveyorForward.Value = false;
             partConveyorBackward.Value = false;
@@ -62,9 +61,58 @@ namespace Controllers
             grab.Value = false;
 
             grabTimer.PT = 1000;
-        }
+                    partConveyorForward.Value = false;
+            partConveyorBackward.Value = false;
+            boxConveyorForward.Value = true;
+            boxConveyorBackward.Value = false;
+            exitConveyor.Value = false;
+            grab.Value = false;
+            c.Value = true;
+            spX.Value = 3.1f;
+            spY.Value = 5.3f;
+            spZ.Value = 0f;
+            counter = 0;
+            pickingState = State.State0;
+            grabState = State.State0;
+            boxRetrieval = new PickPlaceXYZBoxRetrieval(boxAtPlace.Value);
+            boxConveyorForward.Value = false;
+            boxConveyorBackward.Value = false;
+            exitConveyorBackward.Value = false;
+}
 
+        
+        MemoryBit exitConveyorBackward = MemoryMap.Instance.GetBit("Roller Conveyor (4m) 1 (-)", MemoryType.Output);
+        PickPlaceXYZBoxRetrieval boxRetrieval;
+        public long? RecoveryStartTimestamp { get; private set; }
+        public long? RecoveryEndTimestamp { get; private set; }
+        public void StartRecoveryExecutionAfterDeployment()
+        {
+            if (!RecoveryStartTimestamp.HasValue)
+                RecoveryStartTimestamp = System.Diagnostics.Stopwatch.GetTimestamp();
+        }
         public override void Execute(int elapsedMilliseconds)
+        {
+            if (!boxRetrieval.Complete)
+            {
+                partConveyorForward.Value = false;
+                partConveyorBackward.Value = false;
+                boxConveyorForward.Value = false;
+                exitConveyor.Value = false;
+                boxConveyorBackward.Value = !boxRetrieval.Observe(boxAtPlace.Value);
+                exitConveyorBackward.Value = boxConveyorBackward.Value;
+                if (boxRetrieval.Complete)
+                {
+                    pickingState = State.State0;
+                    grabState = State.State0;
+                    if (!RecoveryEndTimestamp.HasValue)
+                        RecoveryEndTimestamp = System.Diagnostics.Stopwatch.GetTimestamp();
+                }
+                return;
+            }
+            exitConveyorBackward.Value = false;
+            ExecuteNominal(elapsedMilliseconds);
+        }
+        void ExecuteNominal(int elapsedMilliseconds)
         {
             ftPartAtPlace.CLK(!partAtPlace.Value);
             ftBoxAtPlace.CLK(!boxAtPlace.Value);
@@ -85,8 +133,10 @@ namespace Controllers
             if (pickingState == State.State0) //Waiting for part and box
             {
                 grabState = State.State0;
+                spZ.Value = 0f;
                 
-                if (!partAtPlace.Value && !boxAtPlace.Value && counter < 3)
+                if (!partAtPlace.Value && !boxAtPlace.Value && counter < 3
+                    && Near(posZ.Value, 0f, 0.01f))
                     pickingState = State.State1;
 
 
@@ -98,7 +148,7 @@ namespace Controllers
                 spX.Value = 8.3f;
                 spY.Value = 5.5f;
 
-                if (Near(8.3f, spX.Value, 0.01f) && Near(5.5f, spY.Value, 0.01f))
+                if (Near(posX.Value, spX.Value, 0.01f) && Near(posY.Value, spY.Value, 0.01f))
                 {
                     grabState = State.State1;
                     pickingState = State.State2;
@@ -214,7 +264,6 @@ namespace Controllers
                 {
                     counter = 0;
                     exitConveyor.Value = false;
-                    exitBox++;
                 }
             }
             else
@@ -237,9 +286,6 @@ namespace Controllers
             //     exitGreen.Value = false;
             // }
 
-            if (exitBox == 1) {
-                stopSignal = true;
-            }
 
             #endregion
         }

@@ -16,7 +16,7 @@ namespace Controllers
         MemoryBit partConveyorBackward = MemoryMap.Instance.GetBit("Belt Conveyor (4m) 1 (-)", MemoryType.Output);
         MemoryBit boxConveyorForward = MemoryMap.Instance.GetBit("Roller Conveyor (6m) 1 (+)", MemoryType.Output);
         MemoryBit boxConveyorBackward = MemoryMap.Instance.GetBit("Roller Conveyor (6m) 1 (-)", MemoryType.Output);
-        MemoryBit exitConveyor = MemoryMap.Instance.GetBit("Exit conveyor", MemoryType.Output);
+        MemoryBit exitConveyor = MemoryMap.Instance.GetBit("Roller Conveyor (4m) 1 (+)", MemoryType.Output);
         MemoryBit grab = MemoryMap.Instance.GetBit("Grab", MemoryType.Output);
         MemoryBit c = MemoryMap.Instance.GetBit("C +", MemoryType.Output);
         MemoryFloat spX = MemoryMap.Instance.GetFloat("SP X", MemoryType.Output);
@@ -45,7 +45,6 @@ namespace Controllers
 
         int counter;
 
-        int exitBox = 0;
 
         public PickPlaceXYZ_spY_5_5f_to_5_7f_L99()
         {
@@ -207,16 +206,14 @@ namespace Controllers
 
             if (counter == 3)
             {
-                // boxConveyorForward.Value = true;
-                // exitConveyor.Value = true;
+                boxConveyorForward.Value = true;
+                exitConveyor.Value = true;
 
-                stopSignal = true;
 
                 if (ftBoxAtPlace.Q)
                 {
                     counter = 0;
                     exitConveyor.Value = false;
-                    exitBox++;
                 }
             }
             else
@@ -239,9 +236,6 @@ namespace Controllers
             //     exitGreen.Value = false;
             // }
 
-            if (exitBox == 1) {
-                stopSignal = true;
-            }
 
             #endregion
         }

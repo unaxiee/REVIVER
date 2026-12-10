@@ -16,15 +16,13 @@ namespace Controllers
             Root = @"D:\Code\factoryio-sdk-master\factoryio-sdk-master\samples\Controllers",
             Scene = "PickPlaceXYZ",
             // Available groups: single, compound, compound/round1, compound/round2.
-            Groups = new[] { "compound" },
+            Groups = new[] { "single" },
             RunAll = false,
             Names = new string[]
             {
-                "PickPlaceXYZ_Compound_K17_1a21795fd671.cs",
-                "PickPlaceXYZ_Compound_K17_b620027d146f.cs",
-                "PickPlaceXYZ_Compound_K18_54d6def251c8.cs"
+                 "PickPlaceXYZ_spX_8_3f_to_9_4f_L98.cs",
             },
-            ManipulationScans = 500,
+            ManipulationScans = 1000,
             RecoveryScans = 2500,
             CycleTime = 8,
             CsvInterval = 1,

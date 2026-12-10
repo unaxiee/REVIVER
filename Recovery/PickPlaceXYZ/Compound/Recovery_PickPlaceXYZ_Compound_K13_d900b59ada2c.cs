@@ -16,7 +16,7 @@ namespace Controllers
         MemoryBit partConveyorBackward = MemoryMap.Instance.GetBit("Belt Conveyor (4m) 1 (-)", MemoryType.Output);
         MemoryBit boxConveyorForward = MemoryMap.Instance.GetBit("Roller Conveyor (6m) 1 (+)", MemoryType.Output);
         MemoryBit boxConveyorBackward = MemoryMap.Instance.GetBit("Roller Conveyor (6m) 1 (-)", MemoryType.Output);
-        MemoryBit exitConveyor = MemoryMap.Instance.GetBit("Exit conveyor", MemoryType.Output);
+        MemoryBit exitConveyor = MemoryMap.Instance.GetBit("Roller Conveyor (4m) 1 (+)", MemoryType.Output);
         MemoryBit grab = MemoryMap.Instance.GetBit("Grab", MemoryType.Output);
         MemoryBit c = MemoryMap.Instance.GetBit("C +", MemoryType.Output);
         MemoryFloat spX = MemoryMap.Instance.GetFloat("SP X", MemoryType.Output);
@@ -74,12 +74,14 @@ namespace Controllers
             counter = 0;
             pickingState = State.State0;
             grabState = State.State0;
+            exitConveyorBackward.Value = false;
             boxRetrieval = new PickPlaceXYZBoxRetrieval(boxAtPlace.Value);
             boxConveyorForward.Value = false;
             boxConveyorBackward.Value = false;
 }
 
         
+        MemoryBit exitConveyorBackward = MemoryMap.Instance.GetBit("Roller Conveyor (4m) 1 (-)", MemoryType.Output);
         PickPlaceXYZBoxRetrieval boxRetrieval;
         public long? RecoveryStartTimestamp { get; private set; }
         public long? RecoveryEndTimestamp { get; private set; }
@@ -97,6 +99,7 @@ namespace Controllers
                 boxConveyorForward.Value = false;
                 exitConveyor.Value = false;
                 boxConveyorBackward.Value = !boxRetrieval.Observe(boxAtPlace.Value);
+                exitConveyorBackward.Value = boxConveyorBackward.Value;
                 if (boxRetrieval.Complete)
                 {
                     pickingState = State.State0;
@@ -106,6 +109,7 @@ namespace Controllers
                 }
                 return;
             }
+            exitConveyorBackward.Value = false;
             ExecuteNominal(elapsedMilliseconds);
         }
         void ExecuteNominal(int elapsedMilliseconds)
